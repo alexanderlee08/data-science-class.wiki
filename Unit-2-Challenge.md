@@ -3,4 +3,17 @@
 I went through various sites looking for something interesting but also not so difficult that I had no context from which to make any judgment.  The Economics database looked interesting but it did not seem to have the data I wanted.
 
 On Kaggle, I found some data on Los Angeles.  Since I have worked in the mortgage industry and done real estate transactions I have always been curious about how the market was doing.  I was confident that I could find some related charts to show how property development and gentrification has effected Los Angeles.
-[Complaints about Vacancies in Los Angeles](https://github.com/alexanderlee08/data-science-class/blob/master/Complaint%20Vacancies%20Los%20Angeles.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Complaint%20Vacancies%20Los%20Angeles.png)
+
+I first expected that more complaints about issues with vacant buildings would vary from region to region based on where most of the gentrification has happened.  Instead, we see that the complaints went up (as more vacant property appeared, so the homeless could squat in them) but then we see that these complaints went down.  The going down was pretty even from all regions, perhaps that reflects how the economy had improved.
+
+So this should also suggest that building permits, or new construction should increase.  I didn't find a dataset for this but I did recall that Los Angeles put out programs for helping the homeless.  I verified this happened online and then thought perhaps I could find something about homeless populations or funds spent by the city for various programs.  I didn't find any data set for this either, but I did find that Los Angeles implemented building homes and implementing a first time home buyer program.  I found some data for this. 
+
+![Total, New and Culmulative Housing](https://github.com/alexanderlee08/data-science-class/blob/master/Total%20and%20Affordable%20Housing%20Units.png)
+
+* So on left, you see New Housing built by the city per year (data was originally in quarters but I added them into years).
+* In the middle, you see Culmulative housing, which is going up as expected.
+* On the right, you see something interesting.  The number of First time home buyers completing the program is decreasing. 
+
+On for new housing, I would expect that the number of housing should increase.  But of course interest rates started to
