@@ -13,7 +13,18 @@ So this should also suggest that building permits, or new construction should in
 ![Total, New and Culmulative Housing](https://github.com/alexanderlee08/data-science-class/blob/master/Total%20and%20Affordable%20Housing%20Units.png)
 
 * So on left, you see New Housing built by the city per year (data was originally in quarters but I added them into years).
-* In the middle, you see Culmulative housing, which is going up as expected.
-* On the right, you see something interesting.  The number of First time home buyers completing the program is decreasing. 
+* In the middle, you see culmulative housing, which is going up as expected.
+* On the right, you see something interesting.  The number of first time home buyers completing the program decreases. 
 
-On for new housing, I would expect that the number of housing should increase.  But of course interest rates started to
+On for new housing, I would expect that the number of housing should increase.  But then of course, people qualifying for the first time home buyer program should decrease in number as the interest rates rose.  Currently, our mortgage industry (at least for boutiques) is suffering because of two factors.
+
+* The increase of interest rates after quantitative easing 1 and 2.
+* The presence of internet mortgage companies sucking all the new time home buyers.
+
+This leads me to the last chart.  If the number of new houses built dips along with people buying new homes, then this should be correlated with a rise in the Federal interest rate.  From the economics data set website, I grabbed the effective Federal rate and narrowed in on the same date ranges.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Effective%20Federal%20Funds%20Rate.png)
+
+So indeed you see they match.  
+
+But going back to the first chart a rise in interest rates doesn't seem to suggest a drop in the number of vacancy complaints... unless a better economy (with an increase in interest rates) means less vacant property, and more job opportunity for people to afford housing.
