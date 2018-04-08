@@ -1,0 +1,7 @@
+1. The study can be used to determine which Amsterdam neighborhoods are not popular to celebrate Christmas in since that is what is being gathered.  
+
+2. This data can be used to determine the impact 9/11 had on mental health services in NY vs SF if you can also get the data on the number of mental health services in use for in NY and SF vs those that are available as a whole.
+
+3. Going out to pubs with friends is a pretty common activity since most people don't generally go alone.  Yet if people do sometimes go alone, or go to meet members of the opposite sex, these answers are also obscured since there is only one column for an answer per individual.  In that sense, each row for individuals averages out the individual's answer and thus the results of the survey are an average per population of each individual's average reason.  Given the data available, it might be more fruitful to examine how other aspects such as income, occupation atmosphere, stratum or lifestyle have any impact on either frequency of attendance, willingness to spend or importance of feature(s).  Another possible question might be to examine how each pub is attracting Armenians.  
+
+You'd want a survey that records static variables that individuals are less able to change (such as income or occupation) and correlates them to individual variances (such as individual preference or individual pub).
