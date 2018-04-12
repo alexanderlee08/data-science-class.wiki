@@ -1,0 +1,7 @@
+1.  My ideal would require deep thinking and modeling in order to find widely applicable solutions to a variety of problems.  It would involve analogous thinking about a variety of structures that deeply interrelate to how humans exist/interact with each and the material world.  It would involve machine learning (not necessarily A.I.) but ultimately create tools that lead to a broader perspective about how humans do things.  We would learn about ourselves and learn how to better service the needs of people.  In particular, we would learn how to better understand ourselves and how we inhabit and think about what we are and do.
+
+The skills and tools that I hope to deeply specialize in do not need to involve finance but will ultimately involve finance (since what doesn't) including determining how to implement the models and theories that we find.  I wouldn't mind learning about inane things (like branding) but only if such analysis leads to really interesting insights about people that are widely applicable. 
+
+2. My ideal job would help better establish our understanding about what and how we are as people.  I would like to find a perspective on what we do so that we can better understand how society works.
+
+3. ?
