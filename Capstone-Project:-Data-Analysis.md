@@ -46,9 +46,12 @@ The third step is to group the data by coin, and describe the data to see which 
 I ask these questions:
 
 ## Part 2 Question 1
-Which coins are good investments in terms of playing the market?
+Which coins are good investments in terms of playing the market?  Playing the market refers to traders who seek to profit from rises _and falls_ in values of coins.  Investors who only seek to gain from a rise in price are investors who want a buy and hold strategy.
 
-The coins that are good investments for playing the market will show volatility relative to BTC.
+### Part 2 Question 1 Analysis
+The coins that are good investments for playing the market will show volatility relative to BTC.  High volatility allows option traders to make money on up and down swings in price.  Dramatic changes in price are great opportunities for making a buck, but if the coin's high variance is due to a few dramatic outliers than this coin is not a good investment for playing the market as it is very difficult if not impossible to predict the occurances of outliers.  Rather, a coin should have a nice fat interquartile range with much overlap.  While a big interquartile range is not sufficient to demonstrate volitility (a historic chart would be needed, which is answered in question 2) a fat interquartile range would be favorable to show frequent instances of a change in value -- although if these changes were in ascending order -- then this coin would better a better pick to investors looking to buy and hold.
+
+Another case, which would be indicative of **strong** violatity would be if the interquartiles for the high and low charts were separated.  Such a separation would suggest that the coin actually fluctates dramatically between values in separate ranges on a daily basis.  Daily activity of this sort would provide ample opportunity for investors looking to play the market.
 
 To generate this: 
 
@@ -75,13 +78,81 @@ TER          4.348785e+05
 BTC          1.828185e+05
 ```
 
-As it turns out there are only a few coins that have higher variability than BTC: BTWTY, NANOX, 42, RMC, CEFS, XOT, PBT, BITBTC, IDXM, TER.  We can show their history relative to bitcoin to verify their relative volitility.
+As it turns out there are only a few coins that have higher variability than BTC: BTWTY, NANOX, 42, RMC, CEFS, XOT, PBT, BITBTC, IDXM, TER.  But is this variance evidence of high volitility?  Since the calculation included the entire dataset within the range, might there have been just a handful of days during which each of these coins had extreme values, throwing off the entire variability?  To figure this out, we can do a box plot for each of these coins.
+
+```python
+coins = ['BTWTY', 'NANOX', '42', 'RMC', 'CEFS', 'XOT', 'PBT', 'BITBTC', 'IDXM', 'TER']
+
+for coin in coins:
+    plt.figure(figsize=(10, 5))
+    plt.subplot(1, 2, 1)
+    in_range[in_range['coin'] == coin].boxplot(column='High')
+    plt.subplot(1, 2, 2)
+    in_range[in_range['coin'] == coin].boxplot(column='Low')
+
+    plt.show()
+```
+The following is a brief analysis of box charts.  Further analysis will be given in answer to the 2nd questions as answering that question will be informed by historical charts.
+
+### Part 2 Question 1 BTWTY
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTWTY%20box.png)
+
+At first glance, this data looks weird, since the low values are around the same area as the high.  This actually shows a lower volitility than what variance might suggest, since it's likely for the majority of the period, the value was relatively stable.  The high variance is probably due to the number of low whiskers on the low chart.
+
+### Part 2 Question 1 NANOX
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20box.png)
+
+This data is far more promising in showing a wider range of volatility since there are no outliers.  Rather, we have a nice fat range.
+
+### Part 2 Question 1 42
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20box.png)
+
+This chart looks strange.  It's possible that for most of the history this coin had a very low value.  The chart in question #2 will answer this question.
+
+### Part 2 Question 1 RMC
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box.png)
+
+This coin also has many outliers, which will throw off the variance analysis.
+
+### Part 2 Question 1 CEFS
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20box.png)
+
+This coin might be a good investment for playing the market.  An ideal candidate for playing the market, however, would have the interquartiles of both high and low overlapping more frequently.
+
+### Part 2 Question 1 XOT
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box.png)
+
+This coin's variance might be skewed by the very high outlier in the high chart.  Most of the values, however, appear to overlap, which is a positive sign of possible violatity.
+
+### Part 2 Question 1 PBT
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20box.png)
+
+This coin has better promise of violatity since the outer quartiles look to have a much greater range in overlap.
+
+### Part 2 Question 1 BITBTC
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box.png)
+
+While this coin has a wide range of values, the outliers are not of interest since they are difficult to predict.  A history should show how favorable the coin is.
+
+### Part 2 Question 1 IDXM
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20box.png)
+
+This coin has a fairly large range in the outerquartles.  More importantly, the low and high interquartiles appear separated, meaning that this coin regularly stays in the same range on a daily basis but the coin will go up and down dramatically during the day.  This is the kind of coin an investor looking to play the market would appreciate.
+
+### Part 2 Question 1 TER
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20box.png)
+
+This coin is difficult to determine as most of the values are in a narrow margin at the bottom of the chart.
+
+## Part 2 Question 2
+Which coins are good investments in terms of acquiring value passively?
+
+### Part 2 Question 2 Analysis
+The passive acquisition of value means that this coin is good to buy and hold.  High variance could suggest a dramatic rise in value but it also could suggest violatity.  Violatity doesn't concern a buy and hold investor.  To determine the answer to this question (and to some extent to refine question #1) we need to see a historic chart that rises steadily from bottom left to top right.
+
+However, since we know that BTC rises in volume historically, it would be best to compare this coin to BTC to see if the rate of rise is greater than BTC's rate in rise.  Again we will look at the coins from question #1 since they all have higher variance than BTC.
 
 
-
-2. Which coins are good investments in terms of acquiring value passively?
-
-Coins which show lots of blue in the chart above 1, or a very aggressive var like NET.
 
 3. Does fluctutation in coins correlate with fluctuations in other coins?  
 
