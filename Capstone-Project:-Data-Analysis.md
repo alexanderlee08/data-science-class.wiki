@@ -216,18 +216,151 @@ The passive acquisition of value means that this coin is good to buy and hold.  
 
 However, since we know that BTC rises in volume historically, it would be best to compare this coin to BTC to see if the rate of rise is greater than BTC's rate in rise.  Again we will look at the coins from question #1 since they all have higher variance than BTC.
 
+This is the code to show a plot of the daily close.  Since BTC is the baseline, along with these charts, we need to decide what first and last values to see which coin gave the best investment over the time period in question.
+
+```python
+BTC = in_range[in_range['coin'] == 'BTC'].sort_values(by=['Date'], ascending=True)
+#I want to plot each of the charts against BTC for comparison, so I save this data in a different dataframe.
+
+for coin in coins:
+    plt.figure(figsize=(18, 8))
+    BIT = in_range[in_range['coin'] == coin].sort_values(by=['Date'], ascending=True)
+    plt.plot(BIT['Date'], BIT['Close'], color='b')
+    plt.plot(BTC['Date'], BTC['Close'], color='r')
+    #BTC is plotted second so that the red shows up against the blue.
+    plt.ylabel('Value at Close')
+    plt.title(coin)
+    plt.show()
+```
+So for instance, I show BTC plotted against itself, so it should be all in red.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTC%20plot%20close.png)
+
+Many of the coins don't have the same date range as BTC.  At first I plot them against BTC in terms of absolute value.  Later I show how well they did as a rate of increase within the period, because the rate of return is of interest.  Finally I show often they presented a greater rate of change against BTC within the period.
+
+So first, the absolute value comparison.
+
+### Part 2 Question 2 BTWTY & NANOX, RMC & 42
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX-BTWTY%20plot%20close.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20-%2042%20plot%20close.png)
+
+To save space, I plotted these four coins together since their situation is the same.  Although there is a lack of data, this coin trades at a much pricer range than BTC and has much more vertical change, so it would be a good investment.
+
+For reference, here is the code used to generate the charts above.
+
+```python
+plt.figure(figsize=(18, 8))
+plt.subplot(1, 2, 1)
+#BTC = in_range[in_range['coin'] == 'BTC'].sort_values(by=['Date'], ascending=True)
+NANOX = in_range[in_range['coin'] == 'NANOX'].sort_values(by=['Date'], ascending=True)
+plt.plot(BTC['Date'], BTC['Close'], color='r')
+plt.plot(NANOX['Date'], NANOX['Close'], color='b')
+plt.ylabel('Value at Close')
+plt.title('NANOX')
+
+plt.subplot(1, 2, 2)
+BTWTY = in_range[in_range['coin'] == 'BTWTY'].sort_values(by=['Date'], ascending=True)
+plt.plot(BTC['Date'], BTC['Close'], color='r')
+plt.plot(BTWTY['Date'], BTWTY['Close'], color='b')
+plt.ylabel('Value at Close')
+plt.title('BTWTY')
+
+plt.show()
+
+plt.figure(figsize=(18, 8))
+plt.subplot(1, 2, 1)
+#BTC = in_range[in_range['coin'] == 'BTC'].sort_values(by=['Date'], ascending=True)
+RMC = in_range[in_range['coin'] == 'RMC'].sort_values(by=['Date'], ascending=True)
+plt.plot(BTC['Date'], BTC['Close'], color='r')
+plt.plot(RMC['Date'], RMC['Close'], color='b')
+plt.ylabel('Value at Close')
+plt.title('RMC')
+
+plt.subplot(1, 2, 2)
+x42 = in_range[in_range['coin'] == '42'].sort_values(by=['Date'], ascending=True)
+plt.plot(BTC['Date'], BTC['Close'], color='r')
+plt.plot(x42['Date'], x42['Close'], color='b')
+plt.ylabel('Value at Close')
+plt.title('42')
+
+plt.show()
+```
+
+### Part 2 Question 2 CEFS & XOT & PBT & IDXM & TER
+
+I used a similar code as above to generate these two subplots.  All four of these coins did not faire well against BTC in terms of absolute value.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20-%20XOT%20plot%20close.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20IDXM%20plot%20close.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20plot%20close.png)
+
+You can see that CEFS even dropped in value even if it remained above zero.  Since the data is sparse for some of these coins, it's difficult to determine just if they were worth investing. as holding.
+
+### Part 2 Question 2 BITBTC
+
+Since BITBTC is a fork of BTC, I treat it separately.  You can see that its value matches BTC, but since I had python draw BTC last, you can see clearly that BITBTC has a slightly better value than BTC.  Its fate is still tied with BTC in terms of fluctuations.  So it isn't clear if BITBTC offers a better rate.
+
+The question of rate is addressed next.
+
+### Part 2 Question 2 Final Analysis: Which rate?
+The question of which coin offers the best buy and hold is really a question as to which coin provides the greatest change in rate.  Of curiousity, we might also want to look at which coin increased in the greatest absolute value.  We don't need a chart to answer this question.  We only need to extract the opening value from the first valid value and then the last closing value from the last valid value within the range.
+
+The code is done below:
+
+```python
+final_change = list()
+coins = ['BTC', 'BTWTY', 'NANOX', '42', 'RMC', 'CEFS', 'XOT', 'PBT', 'BITBTC', 'IDXM', 'TER']
+
+for coin in coins:
+    dfcoin = in_range[in_range['coin'] == coin].sort_values(by=['Date'], ascending=True)
+    i = 0
+    while math.isnan(dfcoin.iloc[i]['Open']):
+        i += 1
+    first = dfcoin.iloc[i]['Open']
+    i = -1
+    while math.isnan(dfcoin.iloc[i]['Close']):
+        i -= 1
+    last = dfcoin.iloc[i]['Close']
+    final_change.append(dict({"coin": dfcoin.iloc[0]['coin'], "first": first, "last": last, "change": (last / first), "absolute": (last - first)}))
+    #although we now have all the data we want, we need to sort it to see which coin changed in the greatest %.
+sorted(final_change, key=lambda x: x['change'], reverse=True)
+
+#result: 
+[{'absolute': 80941.78, 'change': 49.113188929573454, 'coin': '42', 'first': 1682.32, 'last': 82624.1},
+ {'absolute': 10973.98, 'change': 34.75362942913386, 'coin': 'BITBTC', 'first': 325.12, 'last': 11299.1},
+ {'absolute': 9900.66, 'change': 31.897079016352517, 'coin': 'BTC', 'first': 320.44, 'last': 10221.1},
+ {'absolute': 569.14, 'change': 5.767465237058134, 'coin': 'XOT', 'first': 119.38, 'last': 688.52},
+ {'absolute': 24891.09999999999, 'change': 1.347570188201847, 'coin': 'BTWTY', 'first': 71614.6, 'last': 96505.7},
+ {'absolute': 2678.0, 'change': 1.0288239960305117, 'coin': 'NANOX', 'first': 92908.7, 'last': 95586.7},
+ {'absolute': -1493.87, 'change': 0.8301310515393581, 'coin': 'IDXM', 'first': 8794.25, 'last': 7300.38},
+ {'absolute': -2074.88, 'change': 0.6669074703731173, 'coin': 'CEFS','first': 6229.14, 'last': 4154.26},
+ {'absolute': -1856.9899999999998, 'change': 0.6525418654691739, 'coin': 'PBT', 'first': 5344.5, 'last': 3487.51},
+ {'absolute': -0.8142299999999999, 'change': 0.17063153745313203, 'coin': 'RMC', 'first': 0.9817469999999999, 'last': 0.167517},
+ {'absolute': -4417.92, 'change': 0.00667772876279898, 'coin': 'TER', 'first': 4447.62, 'last': 29.7}]
+```
+
+Perhaps it is no surprise then that 42's chart offers the greatest increase in value for a buy an hold strategy by far.  What might be surprising is that BITBTC actually does offer a greater rate increase (which makes sense, since blue is above red).  It's also perhaps not too surprising that BTC is actually rated pretty highly.  Investors would tend to flock to BTC in greater numbers due to its popularity.  Since there is a mathematically limited number of total coins available, BTC's value would in theory rise as more and more coins are mined.
+
+This brings us to the last question for Part 2.
+
+## Part 2 Question 3
+Which coin offers investors the best set of options between the two strategies thus analyzed?
+
+In order to answer this question, we can try to balance the absolute rate of return with each coin's variance.
 
 
-3. Does fluctutation in coins correlate with fluctuations in other coins?  
-
-This seems to be the case when you eyeball the volume, but it's hard to tell.  BTC has one big spike 
-
-
-### part 3
+# Part 3
 
 Since there are so many coins to look at, it's a little overwhelming.
 
 Here are some more questions that could be done:
+
+Does fluctuations in one coin correlate to fluctuations in another coin?
+
+Does the limit of the number of coins for future mining influence the coin's accumulated value?
 
 What does forking do to the value of a coin?  (To answer this, we would need to know which coins are forks of which other coins and when they forked.)   
 
