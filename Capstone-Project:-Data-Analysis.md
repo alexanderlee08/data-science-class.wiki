@@ -58,7 +58,7 @@ To generate this:
 ```python
 def func(row):
     return row['High'] - row['Low']
-#This function will calculate the difference between high and lows per each row.  This information will yield many columns, which are groupedby coin.  What we want is the variance of each coin not each day.
+#This function will calculate the difference between high and lows per each row.  This information will yield many columns, which are grouped by coin.  What we want is the variance of each coin, not each day.
 
 test = in_range.groupby('coin').apply(func)
 print(test.groupby('coin').var().sort_values(ascending=False))
@@ -92,57 +92,121 @@ for coin in coins:
 
     plt.show()
 ```
-The following is a brief analysis of box charts.  Further analysis will be given in answer to the 2nd questions as answering that question will be informed by historical charts.
+The following is a brief analysis of box charts.  Box charts however, do not give information on historical trends.  So I supplement this analysis with a plot of the difference between high and low vales per day per coin.  If the difference is erratic but centered around a median value than that will give the investor plenty of opportunity.  If the difference is a gradual change, then that doesn't afford much market play.
+
+This is the code for the plot of the high-low delta.
+
+```python
+coins = ['BTC', 'BTWTY', 'NANOX', '42', 'RMC', 'CEFS', 'XOT', 'PBT', 'BITBTC', 'IDXM', 'TER']
+import math
+
+def funct(high, low):
+    if (math.isnan(high) or math.isnan(low)):
+        return float('nan')
+    else:
+        return high - low
+
+for coin in coins:
+    plt.figure(figsize=(18, 8))
+    ordered = in_range[in_range['coin'] == coin].sort_values(by=['Date'], ascending=True)
+    ordered['NewDelta'] = ordered.apply(lambda x: funct(x['High'], x['Low']), axis=1)
+    plt.plot(ordered['Date'], ordered['NewDelta'], color='red')
+    plt.ylabel('Change per day')
+    plt.title(coin)
+    plt.show()
+```
+
+Further analysis will be given in answer to the 2nd questions as answering that question will be informed by historical charts.
 
 ### Part 2 Question 1 BTWTY
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTWTY%20box.png)
 
-At first glance, this data looks weird, since the low values are around the same area as the high.  This actually shows a lower volitility than what variance might suggest, since it's likely for the majority of the period, the value was relatively stable.  The high variance is probably due to the number of low whiskers on the low chart.
+At first glance, this data looks weird, since the low values are around the same area as the high.  This actually shows a lower volatility than what variance might suggest, since it's likely for the majority of the period, the value was relatively stable.  The high variance is probably due to the number of low whiskers on the low chart.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTWTY%20plot%20delta.png)
+
+When we plot out the history of the closing dates, we actually see that this sample data is no good as this coin is missing lots of data.
 
 ### Part 2 Question 1 NANOX
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20box.png)
 
 This data is far more promising in showing a wider range of volatility since there are no outliers.  Rather, we have a nice fat range.
 
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20plot%20delta.png)
+
+When plotting the history, we see that there is plenty of data missing but there is still opportunity for investment.  The change isn't a dramatic difference daily, so it's not as ideal for a day trader but there is still some good movement. 
+
 ### Part 2 Question 1 42
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20box.png)
 
 This chart looks strange.  It's possible that for most of the history this coin had a very low value.  The chart in question #2 will answer this question.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20plot%20delta.png)
+
+The history shows that most of this coin had no movement.  Towards the end of the analysis range, there is some nice dramatic movement that affords opportunity
 
 ### Part 2 Question 1 RMC
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box.png)
 
 This coin also has many outliers, which will throw off the variance analysis.
 
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20plot%20delta.png)
+
+This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  This explains the number of the many outliers in the box plot.
+
 ### Part 2 Question 1 CEFS
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20box.png)
 
-This coin might be a good investment for playing the market.  An ideal candidate for playing the market, however, would have the interquartiles of both high and low overlapping more frequently.
+This coin might be a good investment for playing the market.  An ideal candidate for playing the market, however, would have the interquartiles of both high and low overlapping more frequently.  
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20plot%20delta.png)
+
+The history reveals that there are some nice ranges in movement although for some reason the variations seem to be getting tamer as time approaches the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty wears off.
 
 ### Part 2 Question 1 XOT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box.png)
 
-This coin's variance might be skewed by the very high outlier in the high chart.  Most of the values, however, appear to overlap, which is a positive sign of possible violatity.
+This coin's variance might be skewed by the very high outlier in the high chart.  Most of the values, however, appear to overlap, which is a positive sign of possible volatility.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20plot%20delta.png)
+
+The plot seems to verify that there was one major event.  Most of the daily activity has not allowed much variation in price, which doesn't make this coin very attractive.
 
 ### Part 2 Question 1 PBT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20box.png)
 
 This coin has better promise of violatity since the outer quartiles look to have a much greater range in overlap.
 
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20plot%20delta.png)
+
+This coin has a few events in its history which afforded some abrupt jumps in value. There does seem to be regular activity in rise and fall, which is a good sign of possible market play.
+
 ### Part 2 Question 1 BITBTC
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box.png)
 
 While this coin has a wide range of values, the outliers are not of interest since they are difficult to predict.  A history should show how favorable the coin is.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20plot%20delta.png)
+
+The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.
 
 ### Part 2 Question 1 IDXM
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20box.png)
 
 This coin has a fairly large range in the outerquartles.  More importantly, the low and high interquartiles appear separated, meaning that this coin regularly stays in the same range on a daily basis but the coin will go up and down dramatically during the day.  This is the kind of coin an investor looking to play the market would appreciate.
 
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20plot%20delta.png)
+
+Although this coin has only been in existence for a month, this chart does indeed suggest that this coin would be a great investment, if the dramatic variation in value continues.  A month is not very long.
+
 ### Part 2 Question 1 TER
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20box.png)
 
 This coin is difficult to determine as most of the values are in a narrow margin at the bottom of the chart.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20plot%20delta.png)
+
+This chart shows that this coin is in fact not a good investment as for most of its history there has not been any changes in its value.
 
 ## Part 2 Question 2
 Which coins are good investments in terms of acquiring value passively?
