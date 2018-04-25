@@ -200,7 +200,7 @@ Despite this promising chart, when we look at the box plot, CEFS looks more favo
 ### Part 2 Question 1 BITBTC
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20plot%20delta.png)
 
-The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.  When we look at the boxplot of the differences there, we get this:
+The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.  When we look at the boxplot of the differences there between 2017-07 to 2018-01, we get this:
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box%20dif.png)
 
@@ -217,6 +217,13 @@ This chart shows that this coin is in fact not a good investment as for most of 
 ### Part 2 Question 1: Further Analysis
 Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?
 
+Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20-%20XOT%20hist.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20BITBTC%20hist.png)
+
+Although the shape of the hist grams look the same (esp as the first bin has about the same number of changes), if you look at the value of change on the X axis, it's clear that 42 offers the greatest range of fluctutation overall even though the frequency of change for each coin is about the same.
 
 ## Part 2 Question 2
 Which coins are good investments in terms of acquiring value passively?
