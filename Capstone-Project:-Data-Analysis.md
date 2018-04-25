@@ -178,22 +178,22 @@ A box plot of just this time range does show a nice daily change.
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20box%20dif.png)
 
 ### Part 2 Question 1 XOT
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box.png)
-
-This coin's variance might be skewed by the very high outlier in the high chart.  Most of the values, however, appear to overlap, which is a positive sign of possible volatility.
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20plot%20delta.png)
 
-The plot seems to verify that there was one major event.  Most of the daily activity has not allowed much variation in price, which doesn't make this coin very attractive.
+This coin's variance might be skewed by the very high outlier in the high chart.  Most of the daily activity has not allowed much variation in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box%20dif.png)
+
+Here we see that the majority of the variation is non-zero, with two standard deviations above zero.
 
 ### Part 2 Question 1 PBT
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20box.png)
-
-This coin has better promise of violatity since the outer quartiles look to have a much greater range in overlap.
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20plot%20delta.png)
 
 This coin has a few events in its history which afforded some abrupt jumps in value. There does seem to be regular activity in rise and fall, which is a good sign of possible market play.
+
+Since there are those two spikes, we can take the date range to be within 2017-10 and 2017-12.  This coin hasn't been around too long but if you consider after the right spike in 2017-12, the coin seems to continue fluctuating regularly.
+
+Despite this promising chart, when we look at the box plot, 
 
 ### Part 2 Question 1 BITBTC
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box.png)
