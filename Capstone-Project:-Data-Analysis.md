@@ -356,6 +356,8 @@ sorted(final_change, key=lambda x: x['mean'], reverse=True)
 ```
 TER provides the greatest daily delta, but it is also one of the most under performing coins.  Surprising is that BTC is rated last, which suggests that it is more often the bigger gains that push price up rather than the daily changes, which may include negatives.
 
+The next calculation is for the total relative change in the period.
+
 ```python
 final_change = list()
 coins = ['BTC', 'BTWTY', 'NANOX', '42', 'RMC', 'CEFS', 'XOT', 'PBT', 'BITBTC', 'IDXM', 'TER']
