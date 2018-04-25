@@ -193,34 +193,30 @@ This coin has a few events in its history which afforded some abrupt jumps in va
 
 Since there are those two spikes, we can take the date range to be within 2017-10 and 2017-12.  This coin hasn't been around too long but if you consider after the right spike in 2017-12, the coin seems to continue fluctuating regularly.
 
-Despite this promising chart, when we look at the box plot, 
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20box%20dif.png)
+
+Despite this promising chart, when we look at the box plot, CEFS looks more favorable because the interquartiles are so much fatter.
 
 ### Part 2 Question 1 BITBTC
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box.png)
-
-While this coin has a wide range of values, the outliers are not of interest since they are difficult to predict.  A history should show how favorable the coin is.
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20plot%20delta.png)
 
-The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.
+The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.  When we look at the boxplot of the differences there, we get this:
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box%20dif.png)
 
 ### Part 2 Question 1 IDXM
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20box.png)
-
-This coin has a fairly large range in the outerquartles.  More importantly, the low and high interquartiles appear separated, meaning that this coin regularly stays in the same range on a daily basis but the coin will go up and down dramatically during the day.  This is the kind of coin an investor looking to play the market would appreciate.
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20plot%20delta.png)
 
 Although this coin has only been in existence for a month, this chart does indeed suggest that this coin would be a great investment, if the dramatic variation in value continues.  A month is not very long.
 
 ### Part 2 Question 1 TER
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20box.png)
-
-This coin is difficult to determine as most of the values are in a narrow margin at the bottom of the chart.
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20plot%20delta.png)
 
 This chart shows that this coin is in fact not a good investment as for most of its history there has not been any changes in its value.
+
+### Part 2 Question 1: Further Analysis
+Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?
+
 
 ## Part 2 Question 2
 Which coins are good investments in terms of acquiring value passively?
