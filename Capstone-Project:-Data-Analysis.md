@@ -139,14 +139,10 @@ The history shows that most of this coin had no movement.  Towards the end of th
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20box%20dif.png)
 
-This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.
+This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.  While the interquartile for 42's boxplot is rectangular and not as square as some of the other coins below, when you see the scale, you'll understand that the daily fluctuations for 42 are actually quite high and frequent.
 
 ### Part 2 Question 1 RMC
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20plot%20delta.png)
 
-This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.
-
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box%20dif.png)
 
 ```python
 def funct(high, low, date):
@@ -167,6 +163,14 @@ plt.ylabel('Change per day')
 plt.title(coin)
 plt.show()
 ```
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20plot%20delta.png)
+
+This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box%20dif.png)
+
+At first glance the mean is low, close to zero.  But as we will see later on, this is not a problem as the scale is from 0 to 5000, which is much higher than other coins that show a fat interquartile due to their smaller scale.
 
 ### Part 2 Question 1 CEFS
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20plot%20delta.png)
@@ -203,6 +207,8 @@ Despite this promising chart, when we look at the box plot, CEFS looks more favo
 The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.  When we look at the boxplot of the differences there between 2017-07 to 2018-01, we get this:
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box%20dif.png)
+
+This boxplot suggests there is plenty of play but when compared to the boxplot of RMC, you see the scale of RMC is greater, so RMC provides a greater fluctuation than BITBTC.
 
 ### Part 2 Question 1 IDXM
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20plot%20delta.png)
