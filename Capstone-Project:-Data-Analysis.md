@@ -217,11 +217,66 @@ This chart shows that this coin is in fact not a good investment as for most of 
 ### Part 2 Question 1: Final Analysis
 Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?
 
-Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.
+Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  I also picked a scale for x which would show the same values so as to more easily compare them.
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20-%20XOT%20hist.png)
+```python
+import math
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20BITBTC%20hist.png)
+def funct(high, low, date):
+    if (math.isnan(high) or math.isnan(low)):
+        print(date)
+        return float('nan')
+    else:
+        return high - low
+
+in_range_2017_11_2018 = df[df["Date"].isin(pd.date_range("2017-07-01", "2017-12-31"))]
+
+plt.figure(figsize=(10, 5))
+coin = '42'
+x42_2017_2018 = in_range_2017_11_2018[in_range_2017_11_2018['coin'] == coin].sort_values(by=['Date'], ascending=True)
+x42_2017_2018['NewDelta'] = x42_2017_2018.apply(lambda x: funct(x['High'], x['Low'], x['Date']), axis=1)
+plt.subplot(1, 2, 1)
+plt.hist(x42_2017_2018['NewDelta'])
+plt.ylabel('Number of Ranges of Change per day')
+plt.xlabel('Range of Change')
+plt.xlim(0, 50000)
+plt.title(coin)
+
+coin = 'XOT'
+XOT_2017_2018 = in_range_2017_11_2018[in_range_2017_11_2018['coin'] == coin].sort_values(by=['Date'], ascending=True)
+XOT_2017_2018['NewDelta'] = XOT_2017_2018.apply(lambda x: funct(x['High'], x['Low'], x['Date']), axis=1)
+plt.subplot(1, 2, 2)
+plt.hist(XOT_2017_2018['NewDelta'])
+plt.ylabel('Number of Ranges of Change per day')
+plt.xlabel('Range of Change')
+plt.xlim(0, 50000)
+plt.title(coin)
+
+plt.figure(figsize=(10, 5))
+coin = 'PBT'
+PBT_2017_2018 = in_range_2017_11_2018[in_range_2017_11_2018['coin'] == coin].sort_values(by=['Date'], ascending=True)
+PBT_2017_2018['NewDelta'] = PBT.apply(lambda x: funct(x['High'], x['Low'], x['Date']), axis=1)
+plt.subplot(1, 2, 1)
+plt.hist(PBT_2017_2018['NewDelta'])
+plt.ylabel('Number of Ranges of Change per day')
+plt.xlabel('Range of Change')
+plt.xlim(0, 50000)
+plt.title(coin)
+
+coin = 'BITBTC'
+BITBTC_2017_2018 = in_range_2017_11_2018[in_range_2017_11_2018['coin'] == coin].sort_values(by=['Date'], ascending=True)
+BITBTC_2017_2018['NewDelta'] = BITBTC.apply(lambda x: funct(x['High'], x['Low'], x['Date']), axis=1)
+plt.subplot(1, 2, 2)
+plt.hist(BITBTC_2017_2018['NewDelta'])
+plt.ylabel('Number Changes')
+plt.xlabel('Range of Change')
+plt.xlim(0, 50000)
+plt.title(coin)
+```
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20-%20XOT%20hist%20v2.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20BITBTC%20hist%20v2.png)
 
 Although the shape of the hist grams look the same (esp as the first bin has about the same number of changes), if you look at the value of change on the X axis, it's clear that 42 offers the greatest range of fluctutation overall even though the frequency of change for each coin is about the same.
 
