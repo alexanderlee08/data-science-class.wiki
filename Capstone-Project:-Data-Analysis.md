@@ -169,7 +169,6 @@ This boxplot is the range of change per day but only for the tail end of the plo
 
 ### Part 2 Question 1 RMC
 
-
 ```python
 def funct(high, low, date):
     if (math.isnan(high) or math.isnan(low)):
@@ -192,7 +191,7 @@ plt.show()
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20plot%20delta.png)
 
-This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.
+This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.  So to cut out the zeros, the boxplot below shows a time period to the left of all the zeros.
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box%20dif.png)
 
@@ -418,33 +417,53 @@ Since BITBTC is a fork of BTC, I treat it separately.  You can see that its valu
 The question of rate is addressed next.
 
 ### Part 2 Question 2 Final Analysis: Which rate?
-The question of which coin offers the best buy and hold is really a question as to which coin provides the greatest change in rate within the period between 2017-07 and 2017-12.  Here there are several considerations.  We could consider the highest median of daily delta and the total delta in the period.
+The question of which coin offers the best buy and hold is really a question as to which coin provides the greatest change in rate within the period between 2017-07 and 2017-12.  Here there are several considerations.  We could consider the normalization of daily delta and the total delta in the period.
 
-The code for the mean of the daily delta is below:
+The code for the normalization of the daily delta is below.  We exclude NANOX and BTWTY since both are missing a lot of data.  Instead, we include PBT.  We expect that 42 and RMC will show the highest daily deltas.
 
 ```python
-final_change = list()
+RMC = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == 'RMC')]
+BTC = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == 'BTC')]
+x42 = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == '42')]
+PBT = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == 'PBT')]
+BITBTC = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == 'BITBTC')]
 
-in_range_2017_07_12 = df[df["Date"].isin(pd.date_range("2017-07-01", "2017-12-31"))]
+plt.figure(figsize=(20, 2))
+plt.subplot(1, 5, 1)
+plt.hist(RMC['Delta'])
+plt.xlabel('Delta Value')
+plt.ylabel('Number of occurances')
+plt.ylim(0, 150)
+plt.title('RMC')
 
-coins = ['BTC', 'NANOX', '42', 'RMC', 'XOT', 'PBT', 'BITBTC', 'TER']
+plt.subplot(1, 5, 2)
+plt.hist(BTC['Delta'])
+plt.xlabel('Delta Value')
+plt.ylim(0, 150)
+plt.title('BTC')
 
-for coin in coins:
-    coin_mean = in_range_2017_07_12[in_range_2017_07_12['coin'] == coin]['Delta'].mean() #sort_values(by=['Date'], ascending=True)
-    final_change.append(dict({"coin": coin, "mean": coin_mean}))
-sorted(final_change, key=lambda x: x['mean'], reverse=True)
+plt.subplot(1, 5, 3)
+plt.hist(x42['Delta'])
+plt.xlabel('Delta Value')
+plt.ylim(0, 150)
+plt.title('42')
 
-#result: 
-[{'coin': 'TER', 'mean': 0.042645691669580384},
- {'coin': 'RMC', 'mean': 0.04049218081471338},
- {'coin': 'NANOX', 'mean': 0.03295230033787964},
- {'coin': '42', 'mean': 0.020790649058169717},
- {'coin': 'XOT', 'mean': 0.018846852962355196},
- {'coin': 'BITBTC', 'mean': 0.012752985600863747},
- {'coin': 'PBT', 'mean': 0.011314206993846054},
- {'coin': 'BTC', 'mean': 0.010514258587757536}]
+plt.subplot(1, 5, 4)
+plt.hist(PBT['Delta'])
+plt.xlabel('Delta Value')
+plt.ylim(0, 150)
+plt.title('PBT')
+
+plt.subplot(1, 5, 5)
+plt.hist(BITBTC['Delta'])
+plt.xlabel('Delta Value')
+plt.ylim(0, 150)
+plt.title('BITBTC')
+plt.show()
 ```
-TER provides the greatest daily delta, but it is also one of the most under performing coins.  Surprising is that BTC is rated last, which suggests that it is more often the bigger gains that push price up rather than the daily changes, which may include negatives.
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20-%20BTC%20-%2042%20-%20PBT%20-%20BITBTC%20normal%20v2.png)
+
+The plots look similar but RMC is clearly the expected highest delta.  If you look at the history of RMC, you'll see some pretty aggressive fluctuations, but that is for this period.
 
 The next calculation is for the total relative change in the period.
 
