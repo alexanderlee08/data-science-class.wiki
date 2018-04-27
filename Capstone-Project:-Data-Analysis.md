@@ -6,6 +6,32 @@ This data set is interesting because it collects all the non-standard coins.  Th
 
 The data contains several columns: a day, the opening price, the high price, the low price, the close price, the volume of trade, the market cap, the coin and the change that day between opening and closing price.
 
+All of this data gives us a huge snapshot of the activity for each coin.
+
+```python
+df.describe()
+
+#results
+Unnamed: 0	Open	High	Low	Close	Delta
+count	722170.000000	7.216960e+05	7.216700e+05	7.217250e+05	7.216960e+05	721679.000000
+mean	361085.500000	4.074847e+01	4.230510e+01	3.998788e+01	4.080070e+01	0.166696
+std	208472.666288	1.162591e+03	1.191244e+03	1.173180e+03	1.163235e+03	55.001346
+min	1.000000	2.500000e-09	3.200000e-09	9.200000e-14	2.000000e-10	-0.999963
+25%	180543.250000	5.620000e-04	6.590000e-04	4.830000e-04	5.630000e-04	-0.068675
+50%	361085.500000	9.343000e-03	1.086500e-02	8.124000e-03	9.358000e-03	0.000000
+75%	541627.750000	1.414140e-01	1.606507e-01	1.243870e-01	1.415610e-01	0.065693
+max	722170.000000	9.991780e+04	9.947900e+04	9.937920e+04	9.990380e+04	34513.333333
+```
+Looking more closely at the data, we see there are many different coins.  So to get some statistics on how much info we have on each coin:
+
+```python
+df_coin_count = df.groupby('coin').nunique()
+print(df_coin_count)
+```
+I omit the results here because it's a lengthy list (https://github.com/alexanderlee08/data-science-class/wiki/Capstone-Project:-Data-Analysis---Results-for-nunique) So there's an overwhelming amount of data here.  We need find a way to focus on just a few key coins.
+
+To do so, we should consider the questions we want to answer and then focus on some coins.
+
 ## Part 1 Considerations:
 
 1. Since investments have to consider opportunity cost, I need a baseline to compare the coin values to.  I choose BTC because it's the most widely known.  I am assuming that because we know BTC, there would be no point in searching out and investing in an exotic coin if BTC provided the best opportunity.  Therefore all the questions to be asked will be in reference to whatever BTC does.
@@ -175,16 +201,16 @@ At first glance the mean is low, close to zero.  But as we will see later on, th
 ### Part 2 Question 1 CEFS
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20plot%20delta.png)
 
-The history reveals that there are some nice ranges in movement although for some reason the variations seem to be getting tamer as time approaches the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty wears off.
-
-A box plot of just this time range does show a nice daily change.
+A box plot of just this time range does show a nice daily change with plenty of area under the curve.  The boxplot also shows promise of plenty of daily fluctuation.
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20box%20dif.png)
+
+While the history reveals that there are some nice ranges in movement although for some reason the variations seem to be getting tamer as time approaches the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty wears off.
 
 ### Part 2 Question 1 XOT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20plot%20delta.png)
 
-This coin's variance might be skewed by the very high outlier in the high chart.  Most of the daily activity has not allowed much variation in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
+This coin's variance might be skewed by the very high outlier in the high chart.  Most of the daily activity has not allowed many variations in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box%20dif.png)
 
