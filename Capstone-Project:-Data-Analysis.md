@@ -258,9 +258,6 @@ Many of the coins don't have the same date range as BTC.  At first I plot them a
 So first, the absolute value comparison.
 
 ### Part 2 Question 2 BTWTY & NANOX, RMC & 42
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX-BTWTY%20plot%20close%20v2.png)
-
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20-%2042%20plot%20close%20v2.png)
 
 To save space, I plotted these four coins together since their situation is the same.  I also chose the same time frame.  Although there is a lack of data, this coin trades at a much pricer range than BTC and has much more vertical change, so it would be a good investment.
 
@@ -299,7 +296,7 @@ RMC = in_range_2017_10_2018_01[in_range_2017_10_2018_01['coin'] == 'RMC'].sort_v
 plt.plot(RMC['Date'], RMC['Close'], color='b')
 plt.plot(BTC['Date'], BTC['Close'], color='r')
 plt.ylabel('Value at Close')
-plt.ylim((-2500,70000))
+plt.ylim((-2500,100000))
 plt.title('RMC')
 
 ax2 = plt.subplot(1, 2, 2)
@@ -310,6 +307,12 @@ plt.ylabel('Value at Close')
 plt.title('42')
 plt.show()
 ```
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX-BTWTY%20plot%20close%20v2.png)
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20-%2042%20plot%20close%20v3.png)
+
+From these four charts, you can see again, that the first two are missing data.  Despite RMC's movement, 42 clearly shows a higher value from start to finish.
 
 ### Part 2 Question 2 CEFS & XOT & PBT & IDXM & TER
 
