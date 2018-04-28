@@ -8,21 +8,35 @@ The data contains several columns: a day, the opening price, the high price, the
 
 All of this data gives us a huge snapshot of the activity for each coin.
 
+Some of the data is bound to be unusable.  To find out how much is unusable we can run this code. 
+
 ```python
-df.describe()
+print(df.isnull().sum())
 
 #results
-Unnamed: 0	Open	High	Low	Close	Delta
-count	722170.000000	7.216960e+05	7.216700e+05	7.217250e+05	7.216960e+05	721679.000000
-mean	361085.500000	4.074847e+01	4.230510e+01	3.998788e+01	4.080070e+01	0.166696
-std	208472.666288	1.162591e+03	1.191244e+03	1.173180e+03	1.163235e+03	55.001346
-min	1.000000	2.500000e-09	3.200000e-09	9.200000e-14	2.000000e-10	-0.999963
-25%	180543.250000	5.620000e-04	6.590000e-04	4.830000e-04	5.630000e-04	-0.068675
-50%	361085.500000	9.343000e-03	1.086500e-02	8.124000e-03	9.358000e-03	0.000000
-75%	541627.750000	1.414140e-01	1.606507e-01	1.243870e-01	1.415610e-01	0.065693
-max	722170.000000	9.991780e+04	9.947900e+04	9.937920e+04	9.990380e+04	34513.333333
+Unnamed: 0      0
+Date            1
+Open          474
+High          500
+Low           445
+Close         474
+Volume          0
+Market.Cap      0
+coin            0
+Delta         491
+dtype: int64
+````
+This isn't too bad though, when you consider how big this dataset is:
+
+```python
+print(len(df))
+
+#results:
+722170
 ```
-Looking more closely at the data, we see there are many different coins.  So to get some statistics on how much info we have on each coin:
+With this many rows we want to see also how detailed the time is.  The dates are by day.  Looking only at BTC, the dates range from 5/20/2018 to 4/28/2013.  So 5/20/2018 is in the future, so it's not useable.  This small date range means most of the data are from very exotic coins.
+
+So to get some statistics on how much info we have on each coin:
 
 ```python
 df_coin_count = df.groupby('coin').nunique()
