@@ -521,20 +521,20 @@ Since there are so many coins to look at, it's a little overwhelming.
 
 Here are some more questions that could be done:
 
-Does fluctuations in one coin correlate to fluctuations in another coin?
+Do fluctuations in one coin correlate to fluctuations in another coin?  (Intuitively coins that are forks of each other might be prey to the same kinds of events.  Additionally, coins that are for the same industry, such as blogging or social media, might also be influenced by the same kind of events.  To test for whether one coin causes another coin to change, we'd have to get details on external events.)
 
-Does the limit of the number of coins for future mining influence the coin's accumulated value?
+Does the limit of the number of coins for future mining influence the coin's accumulated value?  (For this, we'd have to get the number of possible future coins as well.)
 
 What does forking do to the value of a coin?  (To answer this, we would need to know which coins are forks of which other coins and when they forked.)   
 
-Why do most of the coins show dramatic rises?  (To answer this, we would need historic data on the history of each coin)
+Why do most of the coins show dramatic rises?  (To answer this, we would need historic data on the history of each coin.)
 
-Does intensive trading impact the value of the coin? (To answer this, we would need historic data on how often a coin was traded on each day)
+Does intensive trading impact the value of the coin? (To answer this, we would need historic data on how often a coin was traded on each day.)
 
-Why do some coins like Sport or CYC lack movement?  (I assume it has to do with lack of trading.)
+Why do some coins like Sport or CYC lack movement?  (I assume it has to do with lack of trading, but it could have external factors as well, especially if a coin was meant for a specific use in a specific industry, like social media.)
 
 Does trading in some coins impact the value in other coins? (Again I would need historic data for this.)
 
-I assume that since BTC was around for so long, it's value is much more so than most of these exotic coins. Is BTC's rate of change impacted as new coins are introduced and more value is generated from nothing?
+I assume that since BTC was around for so long, it's value is much more so than most of these exotic coins. Is BTC's rate of change impacted as new coins are introduced and more value is generated from nothing?  (To answer this, we'd need data on when each coin started.)
 
 To answer this last question, which seems to encompass all the other questions -- I would need to find out the volume of trading, the total value of each coin per day, and note the relationship of each of the coins.  I don't think I can do this by myself, so it would be best to find a way for a program to track all this information and then graph it.  I imagine it would look like a spreading tree, but I would also ideally need to see how much of what people sold in order to buy other coins, or if selling coins or trading coins had much impact on the value of the coins... or if the coins' values had something to do with outside influences such as politics of the day or the economy of a given country.
