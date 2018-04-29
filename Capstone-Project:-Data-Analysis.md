@@ -515,16 +515,128 @@ Are the relative changes in a coin's value impacted by changes in a coin's volum
 
 Since we are not looking at any particular coin, we can do this test on all the data.  For columns where there is a market volume and a delta, we can compare the two as a ratio, with the delta as Y and the market volume as X.
 
+As it turns out, the first issue is that the csv read the column Volume as a string.  We need Volume as float to do mathematical operations and to chart it.  The code for this is
+
+```python
+def strflo(text):
+    if ((text == '-') or (text == '') or (text == 'No data was found for the selected time period.')):
+        return 0.0
+    else:
+        return float(text.replace(',', ''))
+
+iter_csv = pd.read_csv('Google Drive/Python/CryptocoinsHistoricalPrices.csv', converters={'Volume':strflo},chunksize=1000)
+df = pd.concat([chunk for chunk in iter_csv])
+```
+
+To confirm that Volume is of type float:
+
+```python
+df.dtypes
+
+#results:
+Unnamed: 0      int64
+Date           object
+Open          float64
+High          float64
+Low           float64
+Close         float64
+Volume        float64
+Market.Cap     object
+coin           object
+Delta         float64
+dtype: object
+```
+
+Having confirmed that Volume is float we can proceed to chart the entire dataset.
+
+What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day... that more volume activity in a day suggests that the market is shifting in one way or another.
+
 ```python
 plt.scatter(x = df['Volume'], y = df['Delta'])
 plt.show()
 ```
 
-What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day... that more volume activity in a day suggests that the market is shifting in one way or another.
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/total%20scatter%20v2.png)
 
-This plot doesn't show this.  Instead, activity seems independent of change in value... which makes sense because on reflection, we can see that the delta is the relative change in value, so we should also record the relative change in volume.  
+This plot doesn't show this.  Instead, activity seems independent of change in value... which makes sense because on reflection, we can see that the delta is the relative change in value, so we should also compare it with the relative change in volume.  
+
+If there is a relationship, we should expect to see the majority of the values on a horizontal curve.
+
+```python
+#c refers to the coin name.  v refers to the previous volume value.  This function iterates through the frame only calculating the delta in volume if there it is the same coin and if the volume is greater than 0, otherwise it records the change in volume as 0.  I realize I'm not supposed to use loops but I spent the better part of a day trying to find some combination of functions to do the same calculation in one line.  Lambda functions don't seem to do the trick since it doesn't return the row index nor does it allow saving the previous values from past rows.
+
+c = ''
+v = float(0)
+dv = list()
+for index, d in df.iterrows():
+    if (c == ''):
+        c = d['coin']
+        v = d['Volume']
+        dv.append(float(0))
+    else:
+        if (c == d['coin']):
+            if (d['Volume'] != 0):
+                dv.append((d['Volume'] - v) / float(d['Volume']))
+                v = d['Volume']
+            else:
+                dv.append(float(0))
+                v = float(0)
+        else:
+            c = d['coin']
+            v = float(0)
+            dv.append(float(0))
+
+plt.figure(figsize=(18,16))
+plt.scatter(y = dv, x = df['Delta'])
+plt.xlim(-2, 100)
+plt.ylim(-100, 2)
+plt.show()
+```
+![](https://github.com/alexanderlee08/data-science-class/blob/master/delta%20volume%20scatter.png)
+
+Here we see that the change in volume and the change in daily value look like independent aspects since both hug their respective axises.  
+
+At this point, I am not sure if some of the coins are full of junk data, or if there is any regularity.  So I decide to look at BTC.
+
+I expect that if there is any regularity between these two values, BTC should show it.
+
+```python
+BTC = df[df['coin'] == 'BTC']
+
+dv = list()
+c = ''
+v = float(0)
+for index, b in BTC.iterrows():
+    if (c == ''):
+        c = b['coin']
+        v = b['Volume']
+        dv.append(float(0))
+    else:
+        if (c == b['coin']):
+            if (b['Volume'] != 0):
+                dv.append((b['Volume'] - v) / float(b['Volume']))
+                #print(str((b['Volume'] - v) / float(b['Volume'])) + " " + str(b['Delta']))
+                v = b['Volume']
+            else:
+                dv.append(float(0))
+                v = float(0)
+        else:
+            c = d['coin']
+            v = float(0)
+            dv.append(float(0))
+    
+plt.figure(figsize=(18,16))
+plt.scatter(y = dv, x = BTC['Delta'])
+plt.xlim(-0.4, .6)
+plt.ylim(-6, 1.5)
+plt.show()
+```
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/btc%20dv%20scatter.png)
+
+This doesn't seem to hold up.  Again, we have mostly negative values as a difference in trading.  This is curious, but it's possible that those days could be holidays or some other unrelated event than a change in value.
+
+My conclusion at this point is that there isn't an obvious correlation between change in volume and change in price.
 
 # Part 3
 
