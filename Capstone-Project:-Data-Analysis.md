@@ -513,7 +513,7 @@ This brings us to the last question for Part 2.
 ## Part 2 Question 3
 Are the relative changes in a coin's value impacted by changes in a coin's volume?
 
-Since we are not looking at any particular coin, we can do this test on all the data.
+Since we are not looking at any particular coin, we can do this test on all the data.  For columns where there is a market volume and a delta, we can compare the two as a ratio, with the delta as Y and the market volume as X.
 
 # Part 3
 
