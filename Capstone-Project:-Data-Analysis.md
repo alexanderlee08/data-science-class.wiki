@@ -515,6 +515,17 @@ Are the relative changes in a coin's value impacted by changes in a coin's volum
 
 Since we are not looking at any particular coin, we can do this test on all the data.  For columns where there is a market volume and a delta, we can compare the two as a ratio, with the delta as Y and the market volume as X.
 
+```python
+plt.scatter(x = df['Volume'], y = df['Delta'])
+plt.show()
+```
+
+What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day... that more volume activity in a day suggests that the market is shifting in one way or another.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/total%20scatter%20v2.png)
+
+This plot doesn't show this.  Instead, activity seems independent of change in value... which makes sense because on reflection, we can see that the delta is the relative change in value, so we should also record the relative change in volume.  
+
 # Part 3
 
 Since there are so many coins to look at, it's a little overwhelming.
