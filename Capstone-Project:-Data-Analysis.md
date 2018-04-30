@@ -534,16 +534,18 @@ These results present the greatest relative change in value in the period, of wh
 
 # Part 2 Question 2 Conclusion
 
-Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it is difficult to compare them all.  For a buy a hold strategy, 
+Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it is difficult to compare them all.  For a buy a hold strategy, BITBTC looks like it has a greater value, although RMC has a greater daily delta (for a limited time) and BTC has the greatest overall delta for the entire time range.  For a practical investor for this strategy, however, again it does depend on when they get into the market and when they leave.
 
 This brings us to the last question for Part 2.
 
 ## Part 2 Question 3
 Are the relative changes in a coin's value impacted by changes in a coin's volume?
 
+This question is about prediction, not about historic trends, so I am not sure I can answer this conclusively.  Nonetheless, here is my attempt.
+
 Since we are not looking at any particular coin, we can do this test on all the data.  For columns where there is a market volume and a delta, we can compare the two as a ratio, with the delta as Y and the market volume as X.
 
-As it turns out, the first issue is that the csv read the column Volume as a string.  We need Volume as float to do mathematical operations and to chart it.  The code for this is
+As it turns out, the first issue is that the csv read the column Volume as a string.  We need Volume as float64 to do mathematical operations and to chart it.  The code for this is
 
 ```python
 def strflo(text):
@@ -556,7 +558,7 @@ iter_csv = pd.read_csv('Google Drive/Python/CryptocoinsHistoricalPrices.csv', co
 df = pd.concat([chunk for chunk in iter_csv])
 ```
 
-To confirm that Volume is of type float:
+To confirm that Volume is of type float64:
 
 ```python
 df.dtypes
@@ -575,18 +577,23 @@ Delta         float64
 dtype: object
 ```
 
-Having confirmed that Volume is float we can proceed to chart the entire dataset.
+Having confirmed that Volume is float64 we can proceed to chart the entire dataset.
 
-What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day... that more volume activity in a day suggests that the market is shifting in one way or another.
+What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day.  Speculatively, more volume activity in a day suggests that the market is shifting in value one way or another.  It's also possible that the market would maintain an equilibrium.
 
 ```python
+plt.figure(figsize=(18, 16))
 plt.scatter(x = df['Volume'], y = df['Delta'])
+plt.xlim(0, 1000000)
+plt.ylim(-2, 50)
+plt.xlabel('Volume')
+plt.ylabel('Relative Change in Price per Day')
 plt.show()
 ```
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/total%20scatter%20v2.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/scatter%20total%20v3.png)
 
-This plot doesn't show this.  Instead, activity seems independent of change in value... which makes sense because on reflection, we can see that the delta is the relative change in value, so we should also compare it with the relative change in volume.  
+This plot doesn't show this.  Instead, activity in price seems independent of absolute volume, which shows that many trades can happen with relatively stable price (perhaps because price maintains equilibria through volume, or a lack of radical price change happens with only a few trades).  The independence of change in volume and price might make sense because on reflection, we can see that what we have charged is the relative change in value, so we should also compare it with the relative change in volume.  
 
 If there is a relationship, we should expect to see the majority of the values on a horizontal curve.
 
@@ -616,11 +623,13 @@ for index, d in df.iterrows():
 
 plt.figure(figsize=(18,16))
 plt.scatter(y = dv, x = df['Delta'])
+plt.xlabel('Change in Price per day')
+plt.ylabel('Change in Volume per day')
 plt.xlim(-2, 100)
-plt.ylim(-100, 2)
+plt.ylim(-150, 2)
 plt.show()
 ```
-![](https://github.com/alexanderlee08/data-science-class/blob/master/delta%20volume%20scatter.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/Scatter%20volume%20delta%20v3.png)
 
 Here we see that the change in volume and the change in daily value look like independent aspects since both hug their respective axises.  
 
@@ -655,14 +664,18 @@ for index, b in BTC.iterrows():
     
 plt.figure(figsize=(18,16))
 plt.scatter(y = dv, x = BTC['Delta'])
+plt.xlabel('Change in Value per Day')
+plt.ylabel('Change in Volume per Day')
 plt.xlim(-0.4, .6)
 plt.ylim(-6, 1.5)
 plt.show()
 ```
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/btc%20dv%20scatter.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/scatter%20BTC%20change%20in%20volume.png)
 
 This doesn't seem to hold up.  Again, we have mostly negative values as a difference in trading.  This is curious, but it's possible that those days could be holidays or some other unrelated event than a change in value.
+
+## Part 2 Question 3 Conclusion
 
 My conclusion at this point is that there isn't an obvious correlation between change in volume and change in price.
 
@@ -672,9 +685,9 @@ Since there are so many coins to look at, it's a little overwhelming.
 
 Here are some more questions that could be done:
 
-Do fluctuations in one coin correlate to fluctuations in another coin?  (Intuitively coins that are forks of each other might be prey to the same kinds of events.  Additionally, coins that are for the same industry, such as blogging or social media, might also be influenced by the same kind of events.  To test for whether one coin causes another coin to change, we'd have to get details on external events.)
+Do fluctuations in one coin correlate to fluctuations in another coin?  (Intuitively coins that are forks of each other might be vulnerable to the same kinds of events.  Additionally, coins that are for the same industry, such as blogging or social media, might also be influenced by the same kind of events.  To test for whether one coin causes another coin to change, we'd have to get details on external events and how the coin is used to capture what kinds of exchanges/activities.)
 
-Does the limit of the number of coins for future mining influence the coin's accumulated value?  (For this, we'd have to get the number of possible future coins as well.)
+Does the limit of the number of coins for future mining influence the coin's accumulated value?  (For this, we'd have to get the limit of possible future coins as well.)
 
 What does forking do to the value of a coin?  (To answer this, we would need to know which coins are forks of which other coins and when they forked.)   
 
@@ -688,4 +701,6 @@ Does trading in some coins impact the value in other coins? (Again I would need 
 
 I assume that since BTC was around for so long, it's value is much more so than most of these exotic coins. Is BTC's rate of change impacted as new coins are introduced and more value is generated from nothing?  (To answer this, we'd need data on when each coin started.)
 
-To answer this last question, which seems to encompass all the other questions -- I would need to find out the volume of trading, the total value of each coin per day, and note the relationship of each of the coins.  I don't think I can do this by myself, so it would be best to find a way for a program to track all this information and then graph it.  I imagine it would look like a spreading tree, but I would also ideally need to see how much of what people sold in order to buy other coins, or if selling coins or trading coins had much impact on the value of the coins... or if the coins' values had something to do with outside influences such as politics of the day or the economy of a given country.
+To answer this last question, which seems to encompass all the other questions -- I would need to find out the volume of trading, the total value of each coin per day, and note the relationship of each of the coins.  I don't think I can do this by myself, so it would be best to find a way for a program to track all this information and then graph it.  I imagine it would look like a spreading tree, but I would also ideally need to see how much of what people sold in order to buy other coins, or if selling coins or trading coins had much impact on the value of the coins, or if the coins' values had something to do with outside influences such as politics of the day or the economy of a given country.
+
+This concludes the Data Analysis Capstone Project.
