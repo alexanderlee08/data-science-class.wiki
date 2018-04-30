@@ -1,14 +1,14 @@
 # Part 1
 The data set comes from here: https://www.kaggle.com/valeriovaccaro/cryptocoinshistoricalprices/data
-From the description:  All this dataset come from coinmarketcap historical pages, grabbed using just an R script. 
+From the description:  All this dataset comes from coinmarketcap historical pages, grabbed using an R script. 
 
-This data set is interesting because it collects all the non-standard coins.  The set creator asked if there were any exotic coins worth investing in.
+This data set is interesting because it collects all the non-standard (exotic) coins.  The set creator asks the question: are there any exotic coins worth investing in?
 
-The data contains several columns: a day, the opening price, the high price, the low price, the close price, the volume of trade, the market cap, the coin and the change that day between opening and closing price.
+The data contains several columns: date, the opening price, the high price, the low price, the close price, the volume of trade (on that day), the market cap (the total amount of coins available), the coin in question and the change that day between opening and closing price as a directional percentage of the opening price (negative or positive percentage).
 
-All of this data gives us a huge snapshot of the activity for each coin.
+All this data is a huge amount of activity.
 
-Some of the data is bound to be unusable.  To find out how much is unusable we can run this code. 
+Some of the data is bound to be unusable.  To find out how much is unusable we can run this code to count the number of NaN for each column.
 
 ```python
 print(df.isnull().sum())
@@ -26,7 +26,7 @@ coin            0
 Delta         491
 dtype: int64
 ````
-This isn't too bad though, when you consider how big this dataset is:
+This isn't too bad, especially when you consider how big this dataset is:
 
 ```python
 print(len(df))
@@ -34,7 +34,8 @@ print(len(df))
 #results:
 722170
 ```
-With this many rows we want to see also how detailed the time is.  The dates are by day.  Looking only at BTC, the dates range from 5/20/2018 to 4/28/2013.  So 5/20/2018 is in the future, so it's not useable.  This small date range means most of the data are from very exotic coins.
+
+With this many rows, we also want to see also how detailed the time is.  The dates are by day.  Looking only at BTC, the dates range from 5/20/2018 to 4/28/2013.  As 5/20/2018 is in the future, it's not useable.  While bitcoin is relatively new, 2013 isn't when BTC started.  This limited date range means most of the data are from very exotic coins, as the number of coins has been increasing with time.
 
 So to get some statistics on how much info we have on each coin:
 
@@ -42,21 +43,21 @@ So to get some statistics on how much info we have on each coin:
 df_coin_count = df.groupby('coin').nunique()
 print(df_coin_count)
 ```
-I omit the results here because it's a lengthy list (https://github.com/alexanderlee08/data-science-class/wiki/Capstone-Project:-Data-Analysis---Results-for-nunique) So there's an overwhelming amount of data here.  We need find a way to focus on just a few key coins.
+I omit the results here because it's a lengthy list (https://github.com/alexanderlee08/data-science-class/wiki/Capstone-Project:-Data-Analysis---Results-for-nunique) So there's an overwhelming amount of data here for an equally overwhelming number of coins.  We need find a way to focus on just a few key coins.
 
-To do so, we should consider the questions we want to answer and then focus on some coins.
+To do so, we should consider some lines of inquiry before focusing on some coins.
 
 ## Part 1 Considerations:
 
-1. Since investments have to consider opportunity cost, I need a baseline to compare the coin values to.  I choose BTC because it's the most widely known.  I am assuming that because we know BTC, there would be no point in searching out and investing in an exotic coin if BTC provided the best opportunity.  Therefore all the questions to be asked will be in reference to whatever BTC does.
+1. Since investments have to consider opportunity cost in order to determine profitability, I need a baseline to compare coin values with.  I choose BTC as a baseline because it's the most widely known.  I am assuming that because we know BTC, there would be no point in searching out and investing in an exotic coin if BTC provided the best opportunity.  Therefore questions 1 and 2 will be asked in reference to whatever BTC does.
 
-2. The values of exotic coins are going to be less than BTC per coin.  However, investment isn't about the absolute value but rather about the rate of change.  A coin worth $1000 opening at and closing at $1100 is worth more than a coin that is opening at $10 and closing at $20 but the second coin is a better investment.  The first coin increased 10% whereas the second coin increased 100%.
+2. The values of exotic coins are going to be less than BTC per coin.  However, investment isn't about the absolute value but rather about the rate of change.  A coin worth $1000 at opening and $1100 at closing is worth more than a coin that is $10 at opening and $20 at closing, however, the second coin is a better investment.  The first coin increased 10 times the second coin in absolute value however in relative value, the first coin increased only 10% whereas the second coin increased 100%.
 
-3. Since BTC is to provide a baseline, the only coins I will consider will be within a timeframe of BTC's activity.  Since the dataset is so large, I am only going to consider coins active within the time period of 2016, 2017 and the first month of 2018. 
+3. Since BTC is to provide a baseline, the only coins I will consider will be within a timeframe of BTC's activity.  Since the dataset is so large, for questions 1 and 2, I am only going to consider coins active within the time period of 2015, 2016, 2017 and the first month of 2018. 
 
 ## Part 1 Analysis of Data with Considerations
 
-Since investment opportunity is what we are examining, changes in value are more important than absolute value.  Change in value between opening and closing at the day is less interesting than value between high and low that day.  Also, capturing the range of value for a coin within a month is also of interest as is seeing the mean value of a coin within a day.  Considerations will be further examined in the questions we ask in Part 2.
+Since investment opportunity is what we are examining, relative changes in value are more important than absolute value.  Change in value between opening and closing per day is less interesting than the absolute difference in value between the high and low of that day.  Considerations will be further examined in the questions we ask in Part 2.
 
 ## Part 1 Data Description
 
@@ -67,7 +68,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
-iter_csv = pd.read_csv('Google Drive/CryptocoinsHistoricalPrices.csv',chunksize=1000)
+iter_csv = pd.read_csv('Google Drive/CryptocoinsHistoricalPrices.csv', chunksize=1000)
 df = pd.concat([chunk for chunk in iter_csv])
 ```
 
@@ -83,13 +84,17 @@ The third step is to group the data by coin, and describe the data to see which 
 
 # Part 2
 
+In terms of profit there are 2 strategies I will consider with 1 overall inquiry.  There are two main strategies for making profit: playing the market vs buying and holding.  Playing the market refers to traders who seek to profit from rises _and falls_ in values of coins.  Investors who only seek to gain from a rise in price are investors who want a buy and hold strategy.
+
+Question 1 will focus on playing the market whereas question 2 will focus on buying and holding.  Question 3 will an exploratory question about predicting the change in value in the market. 
+
 I ask these questions:
 
 ## Part 2 Question 1
-Which coins are good investments in terms of playing the market?  Playing the market refers to traders who seek to profit from rises _and falls_ in values of coins.  Investors who only seek to gain from a rise in price are investors who want a buy and hold strategy.
+Which coins are good investments in terms of playing the market?  
 
 ### Part 2 Question 1 Analysis
-The coins that are good investments for playing the market will show volatility relative to BTC.  High volatility allows option traders to make money on up and down swings in price.  Dramatic changes in price are great opportunities for making a buck, but if the coin's high variance is due to a few dramatic outliers than this coin is not a good investment for playing the market as it is very difficult if not impossible to predict the occurrence of outliers.  Rather, a coin should have a nice fat interquartile range with much overlap.  While a big interquartile range is not sufficient to demonstrate volatility (a historic chart would be needed, which is answered in question 2) a fat interquartile range would be favorable to show frequent instances of a change in value -- although if these changes were in ascending order -- then this coin would better a better pick to investors looking to buy and hold.
+The coins that are good investments for playing the market will show volatility relative to BTC.  High volatility allows option traders to make money on up and down swings in price.  Dramatic changes in price are great opportunities for making a buck, but if the coin's high variance is due to a few dramatic outliers than this coin is not a good investment for playing the market as it is very difficult if not impossible to predict the occurrence of outliers.  Rather, a coin should have a nice fat interquartile range with limited overlap between interquartiles of high and interquartiles of low values.  While a big interquartile range is not sufficient to demonstrate volatility (a historic chart would be needed, which is answered in question 2) a fat interquartile might be favorable to show frequent instances of a change in value -- although if these changes were in ascending order (information not available with a boxplot) -- then this coin may be a better pick for investors looking to buy and hold.
 
 Another case, which would be indicative of **strong** violatility would be if the interquartiles for the high and low charts were separated.  Such a separation would suggest that the coin actually fluctuates dramatically between values in separate ranges on a daily basis.  Daily activity of this sort would provide ample opportunity for investors looking to play the market.
 
@@ -97,11 +102,12 @@ To generate this:
 
 ```python
 #This function will calculate the difference between high and lows per each row.  This information will yield many columns, which are grouped by coin.  What we want is the variance of each coin, not each day.
+
 def func(row):
     return row['High'] - row['Low']
 
-test = in_range.groupby('coin').apply(func)
-print(test.groupby('coin').var().sort_values(ascending=False))
+coin_flunctuations = in_range.groupby('coin').apply(func)
+print(coin_fluctuations.groupby('coin').var().sort_values(ascending=False))
 
 #results:
 coin
@@ -132,13 +138,15 @@ for coin in coins:
 
     plt.show()
 ```
-The following is a brief analysis of box charts.  Box charts however, do not give information on historical trends.  So I supplement this analysis with a plot of the difference between high and low vales per day per coin.  If the difference is erratic but centered around a median value than that will give the investor plenty of opportunity.  If the difference is a gradual change, then that doesn't afford much market play.
+The following is a brief analysis of boxplots.  Boxplots however, do not give information on historical trends.  So I supplement this analysis with a plot of the difference between high and low vales per day per coin.  If the difference is erratic but centered around a median value than that will give the investor plenty of opportunity.  If the difference is a gradual change, then that doesn't afford much market play and the median value is not of great interest.
 
-This is the code for the plot of the high-low delta.
+This is the code for the plot of the high-low delta per day.
 
 ```python
 coins = ['BTC', 'BTWTY', 'NANOX', '42', 'RMC', 'CEFS', 'XOT', 'PBT', 'BITBTC', 'IDXM', 'TER']
 import math
+
+#This function calculates the change in daily value but also returns a NaN so as to show missing data.
 
 def funct(high, low):
     if (math.isnan(high) or math.isnan(low)):
@@ -179,9 +187,11 @@ The history shows that most of this coin had no movement.  Towards the end of th
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20box%20dif.png)
 
-This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.  While the interquartile for 42's boxplot is rectangular and not as square as some of the other coins below, when you see the scale, you'll understand that the daily fluctuations for 42 are actually quite high and frequent.
+This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.  While the interquartile for 42's boxplot is rectangular and not as square as some of the other coins below, when you notice the scale, you'll understand that the daily fluctuations for 42 are actually quite high and frequent.
 
 ### Part 2 Question 1 RMC
+
+I limit the range of this coin even further because its data previous to this range is not of interest.
 
 ```python
 def funct(high, low, date):
@@ -209,7 +219,7 @@ This coin looks like there are some historic events that forced the value to cha
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box%20dif.png)
 
-At first glance the mean is low, close to zero.  But as we will see later on, this is not a problem as the scale is from 0 to 5000, which is much higher than other coins that show a fat interquartile due to their smaller scale.
+At first glance the mean is low, close to zero.  But as we will see later on, this is not a problem as the scale is from 0 to 5000, which is much higher than other coins that show a fatter interquartile due to their smaller scale.
 
 ### Part 2 Question 1 CEFS
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20plot%20delta.png)
@@ -218,16 +228,18 @@ A box plot of just this time range does show a nice daily change with plenty of 
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20box%20dif.png)
 
-While the history reveals that there are some nice ranges in movement although for some reason the variations seem to be getting tamer as time approaches the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty wears off.
+While the history reveals that there are some nice ranges in movement, for some reason the variations seem to be getting tamer as we approach the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty of this coin may wear off.
+
+This historic data suggest that this coin may be also increasing in value (as the chart shows the daily change), so this coin might be of interest to investors looking to invest in a coin and hold it.
 
 ### Part 2 Question 1 XOT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20plot%20delta.png)
 
-This coin's variance might be skewed by the very high outlier in the high chart.  Most of the daily activity has not allowed many variations in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
+This coin's variance might be skewed by the very high outlier in the chart.  Most of the daily activity has not allowed many variations in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box%20dif.png)
 
-Here we see that the majority of the variation is non-zero, with two standard deviations above zero.
+Here we see that the majority of the variation is non-zero, with two standard deviations above zero.  This is promising but if you notice, the sale is limited in range when compared to other coins like 42.
 
 ### Part 2 Question 1 PBT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20plot%20delta.png)
@@ -262,7 +274,7 @@ This chart shows that this coin is in fact not a good investment as for most of 
 ### Part 2 Question 1: Final Analysis
 Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?
 
-Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  I also picked a scale for x which would show the same values so as to more easily compare them.
+Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  I also picked a scale which would show the same values so as to more easily visualize a comparasion between them.
 
 ```python
 import math
@@ -323,15 +335,23 @@ plt.title(coin)
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20BITBTC%20hist%20v2.png)
 
-Although the shape of the hist grams look the same (esp as the first bin has about the same number of changes), if you look at the value of change on the X axis, it's clear that 42 offers the greatest range of fluctutation overall even though the frequency of change for each coin is about the same.
+As the scales are adjusted to be the same, it becomes clear that 42 offers the greatest range of fluctuation overall even though the frequency of change for each coin is about the same.
+
+### Part 2 Question 1 Conclusion
+
+42 is the best investment for playing the market.
 
 ## Part 2 Question 2
 Which coins are good investments in terms of acquiring value passively?
 
 ### Part 2 Question 2 Analysis
-The passive acquisition of value means that this coin is good to buy and hold.  High variance could suggest a dramatic rise in value but it also could suggest volatility.  Volatility doesn't concern a buy and hold investor.  To determine the answer to this question (and to some extent to refine question #1) we need to see a historic chart that rises steadily from bottom left to top right.
+Coins that passively acquire value means that these coins are good to buy and hold.  High variance could suggest a dramatic rise in value but it also could suggest volatility.  Volatility doesn't concern a buy and hold investor.  What matters to this investor is how great the difference in value between when they buy a coin and when theys ell it.
 
-However, since we know that BTC rises in volume historically, it would be best to compare this coin to BTC to see if the rate of rise is greater than BTC's rate in rise.  Again we will look at the coins from question #1 since they all have higher variance than BTC.
+To determine the answer to this question (and to some extent to refine question #1) we need to see a historic chart that rises steadily from bottom left to top right.
+
+However, since we know that BTC rises in volume historically, it would be best to compare this coin to BTC to see if the rate of rise is greater than BTC's rate in rise.  The charts in this section will overlay BTC's chart over the coin in question.
+
+Again we will look at the coins from question #1 since they all have higher variance than BTC.
 
 This is the code to show a plot of the daily close.  Since BTC is the baseline, along with these charts, we need to decide what first and last values to see which coin gave the best investment over the time period in question.
 
@@ -349,17 +369,17 @@ for coin in coins:
     plt.title(coin)
     plt.show()
 ```
-So for instance, I show BTC plotted against itself, so it should be all in red.
+So for instance, I show BTC plotted against itself (red over blue), so this chart is all in red.
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTC%20plot%20close.png)
 
-Many of the coins don't have the same date range as BTC.  At first I plot them against BTC in terms of absolute value.  Later I show how well they did as a rate of increase within the period, because the rate of return is of interest.  Finally I show often they presented a greater rate of change against BTC within the period.
+Many of the coins don't have the same date range as BTC.  At first I plotted them against BTC in terms of absolute value.  Later I show how well they did as a rate of increase within the period, because the rate of return is of interest.  Finally I show how often they presented a greater rate of change against BTC within the period.
 
 So first, the absolute value comparison.
 
 ### Part 2 Question 2 BTWTY & NANOX, RMC & 42
 
-To save space, I plotted these four coins together since their situation is the same.  I also chose the same time frame.  Although there is a lack of data, this coin trades at a much pricer range than BTC and has much more vertical change, so it would be a good investment.
+To save space, I plotted these four coins together since their situation is the same.  I also chose the same time frame.  Although there is a lack of data, these coins trade at a much pricer range than BTC and has much more vertical change, so it would be a good investment.
 
 Again, BTWTY was missing data whereas RMC had no trades to the left on its chart.
 
@@ -426,14 +446,18 @@ You can see that CEFS even dropped in value even if it remained above zero.  Sin
 
 ### Part 2 Question 2 BITBTC
 
-Since BITBTC is a fork of BTC, I treat it separately.  You can see that its value matches BTC, but since I had python draw BTC last, you can see clearly that BITBTC has a slightly better value than BTC.  Its fate is still tied with BTC in terms of fluctuations.  So it isn't clear if BITBTC offers a better rate.
+Since BITBTC is a fork of BTC, I treat it separately.  I would expect that as a fork, BITBTC would look very much like BTC.
+
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20plot%20close.png)
+
+You can see that its value matches BTC, but since I had python draw BTC last, you can see clearly that BITBTC has a slightly better value than BTC even if its fate is still tied with BTC in terms of fluctuations.  So it isn't clear if BITBTC offers a better rate.
 
 The question of rate is addressed next.
 
 ### Part 2 Question 2 Final Analysis: Which rate?
 The question of which coin offers the best buy and hold is really a question as to which coin provides the greatest change in rate within the period between 2017-07 and 2017-12.  Here there are several considerations.  We could consider the normalization of daily delta and the total delta in the period.
 
-The code for the normalization of the daily delta is below.  We exclude NANOX and BTWTY since both are missing a lot of data.  Instead, we include PBT.  We expect that 42 and RMC will show the highest daily deltas.
+The code for the normalization of the daily relative change is below.  We exclude NANOX and BTWTY since both are missing a lot of data.  Instead, we include PBT.  We expect that 42 and RMC will show the highest daily deltas.
 
 ```python
 RMC = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == 'RMC')]
@@ -479,7 +503,7 @@ plt.show()
 
 The plots look similar but RMC is clearly the expected highest delta.  If you look at the history of RMC, you'll see some pretty aggressive fluctuations, but that is for this period.
 
-The next calculation is for the total relative change in the period.
+The next calculation is for the ***total*** relative change in the period.
 
 ```python
 final_change = list()
@@ -507,6 +531,10 @@ sorted(final_change, key=lambda x: x['Delta'], reverse=True)
  {'Delta': 1.87635155948269e-05, 'coin': 'IDXM'}]
 ```
 These results present the greatest relative change in value in the period, of which BTC was the greatest, which means that BTC is the best hold for the period.  This is not too surprising since BTC is the most widely traded coin.  It also has the greatest amount of value in it.
+
+# Part 2 Question 2 Conclusion
+
+Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it is difficult to compare them all.  For a buy a hold strategy, 
 
 This brings us to the last question for Part 2.
 
