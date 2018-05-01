@@ -35,7 +35,26 @@ print(len(df))
 722170
 ```
 
-With this many rows, we also want to see also how detailed the time is.  The dates are by day.  Looking only at BTC, the dates range from 5/20/2018 to 4/28/2013.  As 5/20/2018 is in the future, it's not useable.  While bitcoin is relatively new, 2013 isn't when BTC started.  This limited date range means most of the data are from very exotic coins, as the number of coins has been increasing with time.
+With this many rows, we also want to see also how detailed the time is.  The dates are by day.  Looking only at BTC, the dates range from 4/28/2013 to 5/20/2018.  As 5/20/2018 is in the future, it's not useable.  While bitcoin is relatively new, 2013 isn't when BTC started.  This limited date range means most of the data are from very exotic coins, as the number of coins has been increasing with time.
+
+Also, this is the kind of data we have:
+
+```python
+df.dtypes
+
+#results:
+Unnamed: 0      int64
+Date           object
+Open          float64
+High          float64
+Low           float64
+Close         float64
+Volume         object
+Market.Cap     object
+coin           object
+Delta         float64
+dtype: object
+```
 
 So to get some statistics on how much info we have on each coin:
 
@@ -43,7 +62,7 @@ So to get some statistics on how much info we have on each coin:
 df_coin_count = df.groupby('coin').nunique()
 print(df_coin_count)
 ```
-I omit the results here because it's a lengthy list (https://github.com/alexanderlee08/data-science-class/wiki/Capstone-Project:-Data-Analysis---Results-for-nunique) So there's an overwhelming amount of data here for an equally overwhelming number of coins.  We need find a way to focus on just a few key coins.
+I omit the results here because it's a lengthy list (https://github.com/alexanderlee08/data-science-class/wiki/Capstone-Project:-Data-Analysis---Results-for-nunique) So there's an overwhelming amount of data here for an equally overwhelming number of coins at 1507 unique coins (some of which have only 1 entry).  We need find a way to focus on just a few key coins.
 
 To do so, we should consider some lines of inquiry before focusing on some coins.
 
