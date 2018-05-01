@@ -217,8 +217,6 @@ This coin looks like there are some historic events that forced the value to cha
 
 A box plot of just this time range does show a nice daily change with plenty of area under the curve.  The boxplot also shows promise of plenty of daily fluctuation.
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20box%20dif.png)
-
 While the history reveals that there are some nice ranges in movement, for some reason the variations seem to be getting tamer as we approach the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty of this coin may wear off.
 
 This historic data suggest that this coin may be also increasing in value (as the chart shows the daily change), so this coin might be of interest to investors looking to invest in a coin and hold it.
@@ -251,11 +249,15 @@ Although this coin has only been in existence for a month, this chart does indee
 This chart shows that this coin is in fact not a good investment as for most of its history there has not been any changes in its value.  This coin is also not going to be considered here.
 
 ### Part 2 Question 1: Final Analysis
-So of all the coins we are going to compare the interquartiles of their change in value.
+So of all the coins we are going to compare the interquartiles of their change in value.  Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  The reason for limiting the timeframe is that I wanted to pick a timeframe that would show activity, as many of these coins either did not exist before this date or there was no activity.  The boxplot is as follows.
 
-Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BOX%201.png)
 
-Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  I also picked a scale which would show the same values so as to more easily visualize a comparasion between them.
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BOX%202.png)
+
+When I adjusted the scale to be the same, it is clear that 42 has the biggest interquartile.  I could also show this with a histogram.
+
+Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?  I also picked a scale which would show the same values so as to more easily visualize a comparasion between them.
 
 ```python
 import math
@@ -320,7 +322,7 @@ As the scales are adjusted to be the same, it becomes clear that 42 offers the g
 
 ### Part 2 Question 1 Conclusion
 
-42 is the best investment for playing the market.
+42 is the best investment for playing the market as it has the biggest interquartile for the difference in value change per day shown both with a boxplot and with a histogram.
 
 ## Part 2 Question 2
 Which coins are good investments in terms of acquiring value passively?
