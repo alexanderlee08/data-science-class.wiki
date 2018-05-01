@@ -440,7 +440,7 @@ The question of rate is addressed next.
 ### Part 2 Question 2 Final Analysis: Which rate?
 The question of which coin offers the best buy and hold is really a question as to which coin provides the greatest change in rate within the period between 2017-07 and 2017-12.  Here there are several considerations.  We could consider the normalization of daily delta and the total delta in the period.
 
-The code for the normalization of the daily relative change is below.  We exclude NANOX and BTWTY since both are missing a lot of data.  Instead, we include PBT.  We expect that 42 and RMC will show the highest daily deltas.
+The code for the normalization of the daily relative change is below.  We exclude NANOX and BTWTY since both are missing a lot of data.  Instead, we include PBT.  We expect that 42 and RMC will show the highest daily deltas.  Note the date range here is July 2017 to Dec 2017.
 
 ```python
 RMC = df[(df['Date'] > '2017-07-01') & (df['Date'] < '2017-12-31') & (df['coin'] == 'RMC')]
@@ -486,7 +486,7 @@ plt.show()
 
 The plots look similar but RMC is clearly the expected highest delta.  If you look at the history of RMC, you'll see some pretty aggressive fluctuations, but that is for this period.
 
-The next calculation is for the ***total*** relative change in the period.
+The next calculation is for the ***total*** relative change in the period, which is 2015 to 2018.
 
 ```python
 final_change = list()
@@ -513,11 +513,11 @@ sorted(final_change, key=lambda x: x['Delta'], reverse=True)
  {'Delta': 3.430531732418525e-05, 'coin': 'CEFS'},
  {'Delta': 1.87635155948269e-05, 'coin': 'IDXM'}]
 ```
-These results present the greatest relative change in value in the period, of which BTC was the greatest, which means that BTC is the best hold for the period.  This is not too surprising since BTC is the most widely traded coin.  It also has the greatest amount of value in it.
+These results present the greatest relative change in value in the period, of which BTC was the greatest, which means that BTC is the best hold for the period.  This is not too surprising since BTC is the most widely traded coin.  It also has the greatest amount of value in it for the entire range of 2015-2018.
 
 # Part 2 Question 2 Conclusion
 
-Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it is difficult to compare them all.  For a buy a hold strategy, BITBTC looks like it has a greater value, although RMC has a greater daily delta (for a limited time) and BTC has the greatest overall delta for the entire time range.  For a practical investor for this strategy, however, again it does depend on when they get into the market and when they leave.
+Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it might seem difficult to compare them.  For a buy a hold strategy, BITBTC looks like it has a greater value, although RMC has a greater daily delta (for a limited time) whereas BTC has the greatest overall delta for the entire time range.  While for a practical investor for this strategy, however, again it does depend on when they get into the market and when they leave, for the purpose of this analysis RMC appears to be the best buy since it has the greatest change in rate.
 
 This brings us to the last question for Part 2.
 
