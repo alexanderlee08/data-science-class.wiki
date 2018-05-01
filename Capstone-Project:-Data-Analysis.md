@@ -183,12 +183,12 @@ for coin in coins:
     plt.show()
 ```
 
-Further analysis will be given in answer to the 2nd questions as answering that question will be informed by historical charts.
+Further analysis will be given in answer to the 2nd questions as answering that question will be informed by historical charts.  Using historical charts we will decide which coins are worth while to look at.  From there we will compare the boxplot of the interquartiles of the change in value per day and then use a histogram to show the quantities of the change in value per day of the coins with the most promising interquartiles.
 
 ### Part 2 Question 1 BTWTY
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTWTY%20plot%20delta.png)
 
-When we plot out the history of the closing dates, we actually see that this sample data is no good as this coin is missing lots of data, so we can't do much of an analysis.
+When we plot out the history of the closing dates, we actually see that this sample data is no good as this coin is missing lots of data, so we can't do much of an analysis.  I will not consider this coin from this point on.
 
 ### Part 2 Question 1 NANOX
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20box.png)
@@ -204,41 +204,13 @@ When plotting the history, we see that there is plenty of data missing but there
 
 The history shows that most of this coin had no movement.  Towards the end of the analysis range, there is some nice dramatic movement that affords an opportunity.
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20box%20dif.png)
-
-This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.  While the interquartile for 42's boxplot is rectangular and not as square as some of the other coins below, when you notice the scale, you'll understand that the daily fluctuations for 42 are actually quite high and frequent.
+This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.  We will examine this coin further on, but perhaps only the right side of the chart.
 
 ### Part 2 Question 1 RMC
 
-I limit the range of this coin even further because its data previous to this range is not of interest.
-
-```python
-def funct(high, low, date):
-    if (math.isnan(high) or math.isnan(low)):
-        print(date)
-        return float('nan')
-    else:
-        return high - low
-
-in_range_2017_11_2018 = df[df["Date"].isin(pd.date_range("2017-11-01", "2018-01-31"))]
-
-coin = 'RMC'
-plt.figure(figsize=(10, 5))
-rangeframe_2017_2018 = in_range_2017_11_2018[in_range_2017_11_2018['coin'] == coin].sort_values(by=['Date'], ascending=True)
-rangeframe_2017_2018['NewDelta'] = rangeframe_2017_2018.apply(lambda x: funct(x['High'], x['Low'], x['Date']), axis=1)
-plt.boxplot(rangeframe_2017_2018['NewDelta'])
-plt.ylabel('Change per day')
-plt.title(coin)
-plt.show()
-```
-
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20plot%20delta.png)
 
-This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.  So to cut out the zeros, the boxplot below shows a time period to the left of all the zeros.
-
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20box%20dif.png)
-
-At first glance the mean is low, close to zero.  But as we will see later on, this is not a problem as the scale is from 0 to 5000, which is much higher than other coins that show a fatter interquartile due to their smaller scale.
+This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.  So to cut out the zeros, the boxplot below will also show a time period to the left of all the zeros.
 
 ### Part 2 Question 1 CEFS
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20plot%20delta.png)
@@ -256,10 +228,6 @@ This historic data suggest that this coin may be also increasing in value (as th
 
 This coin's variance might be skewed by the very high outlier in the chart.  Most of the daily activity has not allowed many variations in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20box%20dif.png)
-
-Here we see that the majority of the variation is non-zero, with two standard deviations above zero.  This is promising but if you notice, the sale is limited in range when compared to other coins like 42.
-
 ### Part 2 Question 1 PBT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20plot%20delta.png)
 
@@ -267,30 +235,24 @@ This coin has a few events in its history which afforded some abrupt jumps in va
 
 Since there are those two spikes, we can take the date range to be within 2017-10 and 2017-12.  This coin hasn't been around too long but if you consider after the right spike in 2017-12, the coin seems to continue fluctuating regularly.
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20box%20dif.png)
-
-Despite this promising chart, when we look at the box plot, CEFS looks more favorable because the interquartiles are so much fatter.
-
 ### Part 2 Question 1 BITBTC
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20plot%20delta.png)
 
 The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The fat area to the right of the chart suggests plenty of range for play.  When we look at the boxplot of the differences there between 2017-07 to 2018-01, we get this:
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20box%20dif.png)
-
-This boxplot suggests there is plenty of play but when compared to the boxplot of RMC, you see the scale of RMC is greater, so RMC provides a greater fluctuation than BITBTC.
-
 ### Part 2 Question 1 IDXM
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20plot%20delta.png)
 
-Although this coin has only been in existence for a month, this chart does indeed suggest that this coin would be a great investment, if the dramatic variation in value continues.  A month is not very long.
+Although this coin has only been in existence for a month, this chart does indeed suggest that this coin would be a great investment, if the dramatic variation in value continues.  A month is not very long.  I will also not consider this coin from now on.
 
 ### Part 2 Question 1 TER
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/TER%20plot%20delta.png)
 
-This chart shows that this coin is in fact not a good investment as for most of its history there has not been any changes in its value.
+This chart shows that this coin is in fact not a good investment as for most of its history there has not been any changes in its value.  This coin is also not going to be considered here.
 
 ### Part 2 Question 1: Final Analysis
+So of all the coins we are going to compare the interquartiles of their change in value.
+
 Between BITBTC, XOT and PBT and 42, we might want to ask which one of these is the best coin for market play?
 
 Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  I also picked a scale which would show the same values so as to more easily visualize a comparasion between them.
