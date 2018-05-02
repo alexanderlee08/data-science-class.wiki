@@ -515,7 +515,7 @@ sorted(final_change, key=lambda x: x['Delta'], reverse=True)
 ```
 These results present the greatest relative change in value in the period, of which BTC was the greatest, which means that BTC is the best hold for the period.  This is not too surprising since BTC is the most widely traded coin.  It also has the greatest amount of value in it for the entire range of 2015-2018.
 
-# Part 2 Question 2 Conclusion
+### Part 2 Question 2 Conclusion
 
 Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it might seem difficult to compare them.  For a buy a hold strategy, BITBTC looks like it has a greater value, although RMC has a greater daily delta (for a limited time) whereas BTC has the greatest overall delta for the entire time range.  While for a practical investor for this strategy, however, again it does depend on when they get into the market and when they leave, for the purpose of this analysis RMC appears to be the best buy since it has the greatest change in rate.
 
@@ -524,11 +524,13 @@ This brings us to the last question for Part 2.
 ## Part 2 Question 3
 Are the relative changes in a coin's value impacted by changes in a coin's volume?
 
-This question is about prediction, not about historic trends, so I am not sure I can answer this conclusively.  Nonetheless, here is my attempt.
+This question is about prediction, not about historical trends, so I am not sure I can answer this conclusively.  Nonetheless, here is my attempt.
 
-Since we are not looking at any particular coin, we can do this test on all the data.  For columns where there is a market volume and a delta, we can compare the two as a ratio, with the delta as Y and the market volume as X.
+Since we are not looking at any particular coin, we might be able to do this test on all the data... however given the past analysis, I already know that many coins have no values or they are missing values.  Since I am not sure which coins are full of junk data, or if there is any regularity, I decide to pick one coin that I know doesn't have junk data. I decide to look at BTC.
 
-As it turns out, the first issue is that the csv read the column Volume as a string.  We need Volume as float64 to do mathematical operations and to chart it.  The code for this is
+As a market volume and a delta (daily change in value), we can compare the two as a ratio, with the delta as Y and the market volume as X.
+
+As it turns out, the first issue is that the csv read the column volume as a string.  We need to cast volume as float64 to do mathematical operations and to chart it.  The code for this is
 
 ```python
 def strflo(text):
@@ -560,65 +562,11 @@ Delta         float64
 dtype: object
 ```
 
-Having confirmed that Volume is float64 we can proceed to chart the entire dataset.
+Having confirmed that Volume is float64 we can proceed to chart BTC.
 
-What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day.  Speculatively, more volume activity in a day suggests that the market is shifting in value one way or another.  It's also possible that the market would maintain an equilibrium.
+What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day.  Speculatively, more volume activity in a day suggests that the market is shifting in value one way or another.  It's also possible that the market would maintain an equilibrium.  
 
-```python
-plt.figure(figsize=(18, 16))
-plt.scatter(x = df['Volume'], y = df['Delta'])
-plt.xlim(0, 1000000)
-plt.ylim(-2, 50)
-plt.xlabel('Volume')
-plt.ylabel('Relative Change in Price per Day')
-plt.show()
-```
-
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/scatter%20total%20v3.png)
-
-This plot doesn't show this.  Instead, activity in price seems independent of absolute volume, which shows that many trades can happen with relatively stable price (perhaps because price maintains equilibria through volume, or a lack of radical price change happens with only a few trades).  The independence of change in volume and price might make sense because on reflection, we can see that what we have charged is the relative change in value, so we should also compare it with the relative change in volume.  
-
-If there is a relationship, we should expect to see the majority of the values on a horizontal curve.
-
-```python
-#c refers to the coin name.  v refers to the previous volume value.  This function iterates through the frame only calculating the delta in volume if there it is the same coin and if the volume is greater than 0, otherwise it records the change in volume as 0.  I realize I'm not supposed to use loops but I spent the better part of a day trying to find some combination of functions to do the same calculation in one line.  Lambda functions don't seem to do the trick since it doesn't return the row index nor does it allow saving the previous values from past rows.
-
-c = ''
-v = float(0)
-dv = list()
-for index, d in df.iterrows():
-    if (c == ''):
-        c = d['coin']
-        v = d['Volume']
-        dv.append(float(0))
-    else:
-        if (c == d['coin']):
-            if (d['Volume'] != 0):
-                dv.append((d['Volume'] - v) / float(d['Volume']))
-                v = d['Volume']
-            else:
-                dv.append(float(0))
-                v = float(0)
-        else:
-            c = d['coin']
-            v = float(0)
-            dv.append(float(0))
-
-plt.figure(figsize=(18,16))
-plt.scatter(y = dv, x = df['Delta'])
-plt.xlabel('Change in Price per day')
-plt.ylabel('Change in Volume per day')
-plt.xlim(-2, 100)
-plt.ylim(-150, 2)
-plt.show()
-```
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/Scatter%20volume%20delta%20v3.png)
-
-Here we see that the change in volume and the change in daily value look like independent aspects since both hug their respective axises.  
-
-At this point, I am not sure if some of the coins are full of junk data, or if there is any regularity.  So I decide to look at BTC.
-
-I expect that if there is any regularity between these two values, BTC should show it.
+Ideally, however, there would be a nice curve if there was a direct relationship between volume and the change in value.
 
 ```python
 BTC = df[df['coin'] == 'BTC']
