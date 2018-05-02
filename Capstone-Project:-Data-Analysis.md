@@ -191,11 +191,9 @@ Further analysis will be given in answer to the 2nd questions as answering that 
 When we plot out the history of the closing dates, we actually see that this sample data is no good as this coin is missing lots of data, so we can't do much of an analysis.  I will not consider this coin from this point on.
 
 ### Part 2 Question 1 NANOX
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20box.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20plot%20delta.png)
 
 This data is far more promising in showing a wider range of volatility since there are no outliers.  Rather, we have a nice fat range.
-
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20plot%20delta.png)
 
 When plotting the history, we see that there is plenty of data missing but there is still an opportunity for investment.  The change isn't a dramatic difference daily, so it's not as ideal for a day trader but there is still some good movement. 
 
