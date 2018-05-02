@@ -564,51 +564,42 @@ dtype: object
 
 Having confirmed that Volume is float64 we can proceed to chart BTC.
 
-What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day.  Speculatively, more volume activity in a day suggests that the market is shifting in value one way or another.  It's also possible that the market would maintain an equilibrium.  
+What we expect to see is a relationship where the total trades in a day are related in some way to the change in volume traded that day.  Speculatively, more volume activity in a day suggests that the market is shifting in value one way or another.  It's also possible that the market would maintain an equilibrium.
 
-Ideally, however, there would be a nice curve if there was a direct relationship between volume and the change in value.
+Since we are comparing changes in volume with changes in value, we should also calculate the relative volume change from the absolute volume value given in the data.
+
+If there was a direct correlation, we should see a nice curve in a scatter plot between changes in volume with changes in value.
 
 ```python
-BTC = df[df['coin'] == 'BTC']
+#First BTC is extracted between the desired date range and then sorted by date. 
+BTC = df[(df['coin'] == 'BTC') & (df['Date'] < '2018-02-01') & (df['Date'] > '2015-01-01')].sort_values(by=['Date'], ascending=True)
+#Next we store the previous value with the data in question
+BTC['previous_v'] = BTC['Volume'].shift(1)
 
-dv = list()
-c = ''
-v = float(0)
-for index, b in BTC.iterrows():
-    if (c == ''):
-        c = b['coin']
-        v = b['Volume']
-        dv.append(float(0))
+#Now we process the data to get the delta v.
+def dv(v, pv):
+    if (pv != float(np.nan)):
+        return (v - pv) / pv
     else:
-        if (c == b['coin']):
-            if (b['Volume'] != 0):
-                dv.append((b['Volume'] - v) / float(b['Volume']))
-                #print(str((b['Volume'] - v) / float(b['Volume'])) + " " + str(b['Delta']))
-                v = b['Volume']
-            else:
-                dv.append(float(0))
-                v = float(0)
-        else:
-            c = d['coin']
-            v = float(0)
-            dv.append(float(0))
-    
-plt.figure(figsize=(18,16))
-plt.scatter(y = dv, x = BTC['Delta'])
+        return float(0)
+
+BTC['delta_v'] = BTC.apply(lambda x: dv(x['Volume'], x['previous_v']), axis=1)
+
+plt.figure(figsize=(18, 16))
+plt.scatter(y = BTC['delta_v'], x = BTC['Delta'])
+plt.ylim(-3, 15)
 plt.xlabel('Change in Value per Day')
 plt.ylabel('Change in Volume per Day')
-plt.xlim(-0.4, .6)
-plt.ylim(-6, 1.5)
-plt.show()
+plt.title('BTC change in value per volume per day')
 ```
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/scatter%20BTC%20change%20in%20volume.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BTC%20delta%20v%20v2.png)
 
-This doesn't seem to hold up.  Again, we have mostly negative values as a difference in trading.  This is curious, but it's possible that those days could be holidays or some other unrelated event than a change in value.
+There does not seem to be a curve at all.  In fact, we have a fairly flat blob, where there is often no drama change in volume relative to a change in value.  Even more surprisingly, there are a few days where there is a big change in volume but no change in value.  It's possible that during some days with much volume trading, traders jump onto a hot market and through excessive trading even out any gains or losses during the day.
 
 ## Part 2 Question 3 Conclusion
 
-My conclusion at this point is that there isn't an obvious correlation between change in volume and change in price.
+My conclusion at this point is that there isn't an obvious correlation between change in volume and change in price, since daily changes in value seem independent that of changes in volume.
 
 # Part 3
 
