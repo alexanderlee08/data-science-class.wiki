@@ -495,7 +495,7 @@ plt.show()
 ```
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20-%20BTC%20-%2042%20-%20PBT%20-%20BITBTC%20normal%20v2.png)
 
-The plots look similar but RMC is clearly the expected highest delta.  If you look at the history of RMC, you'll see some pretty aggressive fluctuations, but that is for this period.
+The plots look similar but RMC is clearly the expected highest delta.  If you look at the history of RMC, you'll see some pretty aggressive fluctuations, but that is ***for this period*** (the latter half of 2017).
 
 The next calculation is for the ***total*** relative change in the period, which is 2015 to 2018.
 
@@ -524,11 +524,13 @@ sorted(final_change, key=lambda x: x['Delta'], reverse=True)
  {'Delta': 3.430531732418525e-05, 'coin': 'CEFS'},
  {'Delta': 1.87635155948269e-05, 'coin': 'IDXM'}]
 ```
-These results present the greatest relative change in value in the period, of which BTC was the greatest, which means that BTC is the best hold for the period.  This is not too surprising since BTC is the most widely traded coin.  It also has the greatest amount of value in it for the entire range of 2015-2018.
+These results present the greatest relative change in value in the period, of which BTC was the greatest, which means that BTC is the best hold for the ***entire*** period.  This is not too surprising since BTC is the most widely traded coin.  It also has the greatest amount of value in it for the entire range of 2015-2018.
 
 ### Part 2 Question 2 Conclusion
 
-Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it might seem difficult to compare them.  For a buy a hold strategy, BITBTC looks like it has a greater value, although RMC has a greater daily delta (for a limited time) whereas BTC has the greatest overall delta for the entire time range.  While for a practical investor for this strategy, however, again it does depend on when they get into the market and when they leave, for the purpose of this analysis RMC appears to be the best buy since it has the greatest change in rate.
+Since I change the period for analysis in each area, since many of the coins have lengthy periods of non-interest, it might seem difficult to compare them.  For a buy a hold strategy, BITBTC looks like it has a greater value, although RMC has a greater daily delta (for a limited time) whereas BTC has the greatest overall delta for the entire time range.  While for a practical investor for this strategy, however, again it does depend on when they get into the market and when they leave.  However to answer this question, we want to find the coin with the most promise, which means that recent history counts more than less recent history.  All the zeros in the chart from years ago matter less than strong recent activity.
+
+For that reason (of recent history), RMC appears to be the best buy since it has the greatest change in rate and trends seem to suggest that all coins have more activity now than before.
 
 This brings us to the last question for Part 2.
 
