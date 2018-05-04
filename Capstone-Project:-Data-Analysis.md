@@ -4,9 +4,26 @@ From the description:  All this dataset comes from coinmarketcap historical page
 
 This data set is interesting because it collects all the non-standard (exotic) coins.  The set creator asks the question: are there any exotic coins worth investing in?
 
+## Part 1 Data Description
+
 The data contains several columns: date, the opening price, the high price, the low price, the close price, the volume of trade (on that day), the market cap (the total amount of coins available), the coin in question and the change that day between opening and closing price as a directional percentage of the opening price (negative or positive percentage).
 
 All this data is a huge amount of activity.
+
+```python
+df.describe()
+
+#results:
+	Unnamed: 0	Open	        High	        Low	        Close	        Delta
+count	722170.000000	7.216960e+05	7.216700e+05	7.217250e+05	7.216960e+05	721679.000000
+mean	361085.500000	4.074847e+01	4.230510e+01	3.998788e+01	4.080070e+01	0.166696
+std	208472.666288	1.162591e+03	1.191244e+03	1.173180e+03	1.163235e+03	55.001346
+min	1.000000	2.500000e-09	3.200000e-09	9.200000e-14	2.000000e-10	-0.999963
+25%	180543.250000	5.620000e-04	6.590000e-04	4.830000e-04	5.630000e-04	-0.068675
+50%	361085.500000	9.343000e-03	1.086500e-02	8.124000e-03	9.358000e-03	0.000000
+75%	541627.750000	1.414140e-01	1.606507e-01	1.243870e-01	1.415610e-01	0.065693
+max	722170.000000	9.991780e+04	9.947900e+04	9.937920e+04	9.990380e+04	34513.333333
+```
 
 Some of the data is bound to be unusable.  To find out how much is unusable we can run this code to count the number of NaN for each column.
 
@@ -78,7 +95,7 @@ To do so, we should consider some lines of inquiry before focusing on some coins
 
 Since investment opportunity is what we are examining, relative changes in value are more important than absolute value.  Change in value between opening and closing per day is less interesting than the absolute difference in value between the high and low of that day.  Considerations will be further examined in the questions we ask in Part 2.
 
-## Part 1 Data Description
+## Part 1 Data Formating
 
 The first step to do is to read the data.
 
@@ -191,36 +208,34 @@ When we plot out the history of the closing dates, we actually see that this sam
 ### Part 2 Question 1 NANOX
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/NANOX%20plot%20delta.png)
 
-This data is far more promising in showing a wider range of volatility since there are no outliers.  Rather, we have a nice fat range.
+This data is far more promising in showing a wider range of volatility since there are no outliers.  Rather, we have a nice change in vertical throughout.
 
 When plotting the history, we see that there is plenty of data missing but there is still an opportunity for investment.  The change isn't a dramatic difference daily, so it's not as ideal for a day trader but there is still some good movement. 
 
 ### Part 2 Question 1 42
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20plot%20delta.png)
 
-The history shows that most of this coin had no movement.  Towards the end of the analysis range, there is some nice dramatic movement that affords an opportunity.
-
-This boxplot is the range of change per day but only for the tail end of the plot.  We see the outliers really skew the standard deviations.  We will examine this coin further on, but perhaps only the right side of the chart.
+The history shows that most of this coin had no movement.  Towards the end of the analysis range, there is some nice dramatic movement that affords an opportunity, so we will take a closer look at this coin.
 
 ### Part 2 Question 1 RMC
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/RMC%20plot%20delta.png)
 
-This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we do the box plot for just the tail end, we see the expected result: that the daily fluctuations are not zero, which is great, but there is definitely a skew in the chart due to these single dramatic rises.  So to cut out the zeros, the boxplot below will also show a time period to the left of all the zeros.
+This coin looks like there are some historic events that forced the value to change dramatically.  That's interesting, but the daily fluctuations look fairly tame.  When we look at a boxplot for this coin, we will look at only the interesting art, so as to ignore the zeros.
 
 ### Part 2 Question 1 CEFS
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/CEFS%20plot%20delta.png)
 
-A box plot of just this time range does show a nice daily change with plenty of area under the curve.  The boxplot also shows promise of plenty of daily fluctuation.
+A historical plot of just this time range does show a nice daily change with plenty of area under the curve. 
 
-While the history reveals that there are some nice ranges in movement, for some reason the variations seem to be getting tamer as we approach the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty of this coin may wear off.
+While there are some nice ranges in movement, for some reason the variations seem to be getting tamer as we approach the present.  This coin also does not appear to have existed before this year, making it questionable as to whether or not this coin would be of interest for market makers in the future as the novelty of this coin may wear off.
 
 This historic data suggest that this coin may be also increasing in value (as the chart shows the daily change), so this coin might be of interest to investors looking to invest in a coin and hold it.
 
 ### Part 2 Question 1 XOT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/XOT%20plot%20delta.png)
 
-This coin's variance might be skewed by the very high outlier in the chart.  Most of the daily activity has not allowed many variations in price, which doesn't make this coin very attractive.  To test this, I show a boxplot below from 2017-07 to 2018-01.
+This coin's variance might be skewed by the very high outlier in the chart.  Most of the daily activity has not allowed many variations in price, which doesn't make this coin very attractive.  We will look at a boxplot for this coin but ignoring the one spike.
 
 ### Part 2 Question 1 PBT
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20plot%20delta.png)
@@ -232,7 +247,7 @@ Since there are those two spikes, we can take the date range to be within 2017-1
 ### Part 2 Question 1 BITBTC
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BITBTC%20plot%20delta.png)
 
-The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The active area to the right of the chart suggests plenty of range for play.  When we look at the boxplot of the differences there between 2017-07 to 2018-01, we get this:
+The name suggests that this is a fork of BTC.  That may be why most of the activity recently has been greater.  The active area to the right of the chart suggests plenty of range for play. We will look at a boxplot for this coin.
 
 ### Part 2 Question 1 IDXM
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/IDXM%20plot%20delta.png)
