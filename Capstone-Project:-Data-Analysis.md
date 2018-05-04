@@ -262,9 +262,9 @@ This chart shows that this coin is in fact not a good investment as for most of 
 ### Part 2 Question 1: Final Analysis
 So of all the coins, we are going to compare the interquartile of their change in value.  Since it's hard to compare these coins with different timeframes, I picked the timeframe when they overlap, which was 2017-07 to 2017-12.  The reason for limiting the timeframe is that I wanted to pick a timeframe that would show activity, as many of these coins either did not exist before this date or there was no activity.  The boxplot is as follows.
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BOX%201.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BOX%203.png)
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BOX%202.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/BOX%204.png)
 
 When I adjusted the scale to be the same, it is clear that 42 has the biggest interquartile.  I could also show this with a histogram.
 
