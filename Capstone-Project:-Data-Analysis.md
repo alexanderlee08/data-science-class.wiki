@@ -610,6 +610,16 @@ plt.title('BTC change in value per volume per day')
 
 There does not seem to be a curve at all.  In fact, we have a fairly flat blob, where there is often no dramatic change in volume relative to a change in value.  Even more surprisingly, there are a few days where there is a big change in volume but no change in value.  It's possible that during some days with much volume trading, traders jump onto a hot market and through excessive trading even out any gains or losses during the day.
 
+To test this, we can run a ttest.
+
+```python
+from scipy.stats import ttest_ind
+print(ttest_ind(BTC['delta_v'], BTC['Delta'], equal_var=False))
+
+#results:
+Ttest_indResult(statistic=nan, pvalue=nan)
+```
+
 ## Part 2 Question 3 Conclusion
 
 My conclusion at this point is that there isn't an obvious correlation between change in volume and change in price since daily changes in value seem independent that of changes in volume.
