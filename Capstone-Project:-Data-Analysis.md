@@ -327,7 +327,7 @@ plt.title(coin)
 
 ![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/42%20-%20XOT%20hist%20v2.png)
 
-![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20BITBTC%20hist%20v2.png)
+![](https://github.com/alexanderlee08/data-science-class/blob/master/Capstone%20Project-%20Data%20Analysis/PBT%20-%20BITBTC%20hist%20v3.png)
 
 As the scales are adjusted to be the same, it becomes clear that 42 offers the greatest range of fluctuation overall even though the frequency of change for each coin is about the same.
 
