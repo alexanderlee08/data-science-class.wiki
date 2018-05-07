@@ -614,11 +614,13 @@ To test this, we can run a ttest.
 
 ```python
 from scipy.stats import ttest_ind
-print(ttest_ind(BTC['delta_v'], BTC['Delta'], equal_var=False))
+print(ttest_ind(BTC['delta_v'], BTC['Delta'], equal_var=False, nan_policy='omit'))
 
 #results:
-Ttest_indResult(statistic=nan, pvalue=nan)
+Ttest_indResult(statistic=-2.7520538674247663, pvalue=0.006017399746267447)
 ```
+
+The pvalue is so small but statistic is close to 0.  There is plenty of overlap in the sample population but the pvalue shows there isn't any real correlation between the two.
 
 ## Part 2 Question 3 Conclusion
 
